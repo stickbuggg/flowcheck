@@ -1,0 +1,905 @@
+//#region node_modules/.nitro/vite/services/ssr/assets/model-BOYQUihW.js
+var TYPE_LABEL = {
+	tank: "tank",
+	pump: "pump",
+	orifice: "orifice",
+	check_valve: "check valve",
+	relief_valve: "relief valve",
+	regulator: "regulator",
+	solenoid_valve: "solenoid valve",
+	actuated_valve: "actuated valve",
+	manual_valve: "manual valve",
+	flex_hose: "flex hose",
+	pressure_transducer: "pressure transducer",
+	temperature_transducer: "temperature transducer",
+	tee: "tee",
+	cross: "cross",
+	vent: "vent",
+	injector: "injector",
+	header: "header",
+	unknown: "unknown symbol"
+};
+var TWO_PORT = /* @__PURE__ */ new Set([
+	"pump",
+	"orifice",
+	"check_valve",
+	"relief_valve",
+	"regulator",
+	"solenoid_valve",
+	"actuated_valve",
+	"manual_valve",
+	"flex_hose"
+]);
+var NODE_TYPES = new Set(Object.keys(TYPE_LABEL));
+var KINDS = /* @__PURE__ */ new Set([
+	"process",
+	"instrument",
+	"junction",
+	"boundary"
+]);
+var FLOWS = /* @__PURE__ */ new Set([
+	"a_to_b",
+	"b_to_a",
+	"unknown",
+	"either"
+]);
+var RELATIONS = /* @__PURE__ */ new Set([
+	"process",
+	"instrument_tap",
+	"signal"
+]);
+var FAIL = /* @__PURE__ */ new Set([
+	"NC",
+	"NO",
+	"none"
+]);
+var INKS = /* @__PURE__ */ new Set([
+	"ox",
+	"fuel",
+	"press"
+]);
+function displayTag(node) {
+	const tag = node.tag?.trim();
+	return tag ? tag : node.id;
+}
+function nodeById(graph, id) {
+	return graph.nodes.find((node) => node.id === id);
+}
+function endpointLabel(graph, edge) {
+	const a = nodeById(graph, edge.a);
+	const b = nodeById(graph, edge.b);
+	return `${a ? displayTag(a) : edge.a} → ${b ? displayTag(b) : edge.b}`;
+}
+function ptTagOn(graph, nodeId) {
+	const node = nodeById(graph, nodeId);
+	if (!node) return null;
+	if (node.type === "pressure_transducer") return displayTag(node);
+	for (const edge of graph.edges) {
+		if (edge.relation !== "instrument_tap") continue;
+		const other = edge.a === nodeId ? edge.b : edge.b === nodeId ? edge.a : null;
+		if (!other) continue;
+		const peer = nodeById(graph, other);
+		if (peer?.type === "pressure_transducer") return displayTag(peer);
+	}
+	return null;
+}
+function ttOn(graph, nodeId) {
+	for (const edge of graph.edges) {
+		if (edge.relation !== "instrument_tap") continue;
+		const other = edge.a === nodeId ? edge.b : edge.b === nodeId ? edge.a : null;
+		if (!other) continue;
+		const peer = nodeById(graph, other);
+		if (peer?.type === "temperature_transducer") return displayTag(peer);
+	}
+	return null;
+}
+function throughSides(graph, id) {
+	const edges = graph.edges.filter((edge) => edge.relation === "process" && (edge.a === id || edge.b === id));
+	if (edges.length !== 2) return {
+		ok: false,
+		reason: "degree"
+	};
+	if (edges.some((edge) => edge.flow !== "a_to_b" && edge.flow !== "b_to_a")) return {
+		ok: false,
+		reason: "unknown"
+	};
+	let up = null;
+	let down = null;
+	for (const edge of edges) {
+		const other = edge.a === id ? edge.b : edge.a;
+		if (edge.a === id && edge.flow === "a_to_b" || edge.b === id && edge.flow === "b_to_a") down = other;
+		else up = other;
+	}
+	if (!up || !down) return {
+		ok: false,
+		reason: "conflict"
+	};
+	return {
+		ok: true,
+		up,
+		down
+	};
+}
+function nearestPt(graph, startId, direction) {
+	const seen = /* @__PURE__ */ new Set();
+	const queue = [startId];
+	while (queue.length > 0 && seen.size < 12) {
+		const id = queue.shift();
+		if (!id || seen.has(id)) continue;
+		seen.add(id);
+		const hit = ptTagOn(graph, id);
+		if (hit) return hit;
+		for (const edge of graph.edges) {
+			if (edge.relation !== "process") continue;
+			if (edge.flow !== "a_to_b" && edge.flow !== "b_to_a") continue;
+			const forward = edge.flow === "a_to_b" ? edge.b : edge.a;
+			const back = edge.flow === "a_to_b" ? edge.a : edge.b;
+			if (direction === "downstream" && back === id) queue.push(forward);
+			if (direction === "upstream" && forward === id) queue.push(back);
+		}
+	}
+	return null;
+}
+function sensorLines(graph) {
+	const lines = [];
+	for (const node of graph.nodes) {
+		if (node.type === "pressure_transducer" || node.type === "temperature_transducer") lines.push(displayTag(node));
+		if (node.type === "actuated_valve" && node.hasLimitSwitch && node.tag?.trim()) lines.push(`${node.tag.trim()}-LSW`, `${node.tag.trim()}-CMD`);
+	}
+	return lines;
+}
+function graphForPrompt(graph) {
+	return {
+		title: graph.title,
+		sheet: graph.sheet,
+		fluids: graph.fluids,
+		nodes: graph.nodes.map(({ x: _x, y: _y, ...node }) => node),
+		edges: graph.edges
+	};
+}
+function withTag(graph, nodeId, tag) {
+	const next = structuredClone(graph);
+	const node = next.nodes.find((item) => item.id === nodeId);
+	if (!node) return next;
+	const cleaned = tag.trim();
+	node.tag = cleaned ? cleaned : null;
+	if (node.kind === "process") node.synthetic = !cleaned;
+	return next;
+}
+function withEdgeFlow(graph, edgeId, flow) {
+	const next = structuredClone(graph);
+	const edge = next.edges.find((item) => item.id === edgeId);
+	if (edge && edge.relation === "process") edge.flow = flow;
+	return next;
+}
+function withLimit(graph, nodeId, fitted) {
+	const next = structuredClone(graph);
+	const node = next.nodes.find((item) => item.id === nodeId);
+	if (node && node.type === "actuated_valve") node.hasLimitSwitch = fitted;
+	return next;
+}
+function spliceInline(graph, ptId) {
+	const next = structuredClone(graph);
+	const pt = next.nodes.find((item) => item.id === ptId);
+	if (!pt || pt.type !== "pressure_transducer") return next;
+	const touching = next.edges.filter((edge) => edge.relation === "process" && (edge.a === ptId || edge.b === ptId));
+	if (touching.length !== 2) return next;
+	const [first, second] = touching;
+	if (!first || !second) return next;
+	const n1 = first.a === ptId ? first.b : first.a;
+	const n2 = second.a === ptId ? second.b : second.a;
+	const into = (edge) => {
+		if (edge.flow !== "a_to_b" && edge.flow !== "b_to_a") return null;
+		return (edge.flow === "a_to_b" ? edge.b : edge.a) === ptId;
+	};
+	const i1 = into(first);
+	const i2 = into(second);
+	let upstream = n1;
+	let downstream = n2;
+	let flow = "unknown";
+	if (i1 === true && i2 === false) {
+		upstream = n1;
+		downstream = n2;
+		flow = "a_to_b";
+	} else if (i1 === false && i2 === true) {
+		upstream = n2;
+		downstream = n1;
+		flow = "a_to_b";
+	} else {
+		const left = nodeById(next, n1);
+		const right = nodeById(next, n2);
+		if (left && right && right.x < left.x) {
+			upstream = n2;
+			downstream = n1;
+		}
+	}
+	next.edges = next.edges.filter((edge) => edge.id !== first.id && edge.id !== second.id);
+	next.edges.push({
+		id: `e-${upstream}-${downstream}`,
+		a: upstream,
+		b: downstream,
+		relation: "process",
+		fluid: first.fluid ?? second.fluid,
+		flow
+	});
+	next.edges.push({
+		id: `tap-${ptId}`,
+		a: downstream,
+		b: ptId,
+		relation: "instrument_tap",
+		fluid: pt.fluid,
+		flow: "either"
+	});
+	const host = nodeById(next, downstream);
+	if (host) {
+		pt.x = host.x;
+		pt.y = host.y - 210;
+	}
+	pt.inLine = false;
+	pt.kind = "instrument";
+	return next;
+}
+function processCount(graph, id) {
+	return graph.edges.filter((edge) => edge.relation === "process" && (edge.a === id || edge.b === id)).length;
+}
+function issuesFor(graph) {
+	const issues = [];
+	for (const edge of graph.edges) {
+		if (edge.relation !== "process") continue;
+		if (edge.flow === "a_to_b" || edge.flow === "b_to_a") continue;
+		issues.push({
+			id: `flow:${edge.id}`,
+			title: "Direction unset",
+			detail: endpointLabel(graph, edge),
+			edgeId: edge.id,
+			fix: "none"
+		});
+	}
+	for (const node of graph.nodes) {
+		if (node.type === "pressure_transducer" && node.inLine) issues.push({
+			id: `inline:${node.id}`,
+			title: "Transducer is in the pipe",
+			detail: `${displayTag(node)} should be a tap, not a series element.`,
+			nodeId: node.id,
+			fix: "splice"
+		});
+		if (node.kind === "process" && (node.synthetic || !node.tag?.trim())) issues.push({
+			id: `tag:${node.id}`,
+			title: "No tag",
+			detail: `${TYPE_LABEL[node.type]} has no tag.`,
+			nodeId: node.id,
+			fix: "none"
+		});
+		if (TWO_PORT.has(node.type) && processCount(graph, node.id) !== 2) issues.push({
+			id: `ports:${node.id}`,
+			title: "Port count",
+			detail: `${displayTag(node)} has ${processCount(graph, node.id)} process lines, expected 2.`,
+			nodeId: node.id,
+			fix: "none"
+		});
+		if (node.type === "pressure_transducer" && !graph.edges.some((edge) => edge.a === node.id || edge.b === node.id)) issues.push({
+			id: `loose:${node.id}`,
+			title: "Transducer is not tied in",
+			detail: `${displayTag(node)} does not touch a line.`,
+			nodeId: node.id,
+			fix: "none"
+		});
+	}
+	return issues.sort((a, b) => a.id.localeCompare(b.id));
+}
+function asRecord(value) {
+	return value && typeof value === "object" ? value : null;
+}
+function parseGraph(input) {
+	const root = asRecord(input);
+	if (!root) return {
+		ok: false,
+		error: "JSON should be an object."
+	};
+	if (typeof root.title !== "string" || typeof root.id !== "string") return {
+		ok: false,
+		error: "Need an id and a title."
+	};
+	if (!Array.isArray(root.nodes) || !Array.isArray(root.edges) || !Array.isArray(root.fluids)) return {
+		ok: false,
+		error: "Need fluids, nodes, and edges arrays."
+	};
+	const fluids = [];
+	for (const item of root.fluids) {
+		const fluid = asRecord(item);
+		if (!fluid || typeof fluid.id !== "string" || typeof fluid.label !== "string") return {
+			ok: false,
+			error: "A fluid is missing an id or label."
+		};
+		if (typeof fluid.ink !== "string" || !INKS.has(fluid.ink)) return {
+			ok: false,
+			error: `Fluid ${fluid.id} has an unknown ink.`
+		};
+		fluids.push({
+			id: fluid.id,
+			label: fluid.label,
+			ink: fluid.ink
+		});
+	}
+	const nodes = [];
+	for (const [index, item] of root.nodes.entries()) {
+		const node = asRecord(item);
+		if (!node || typeof node.id !== "string") return {
+			ok: false,
+			error: `Node ${index + 1} has no id.`
+		};
+		if (typeof node.type !== "string" || !NODE_TYPES.has(node.type)) return {
+			ok: false,
+			error: `${node.id} has an unknown type.`
+		};
+		if (typeof node.x !== "number" || typeof node.y !== "number") return {
+			ok: false,
+			error: `${node.id} needs numeric x and y.`
+		};
+		const kind = typeof node.kind === "string" && KINDS.has(node.kind) ? node.kind : null;
+		if (!kind) return {
+			ok: false,
+			error: `${node.id} has an unknown kind.`
+		};
+		const failState = typeof node.failState === "string" && FAIL.has(node.failState) ? node.failState : "none";
+		nodes.push({
+			id: node.id,
+			tag: typeof node.tag === "string" ? node.tag : null,
+			type: node.type,
+			failState,
+			kind,
+			hasLimitSwitch: node.hasLimitSwitch === true,
+			inLine: node.inLine === true,
+			synthetic: node.synthetic === true,
+			fluid: typeof node.fluid === "string" ? node.fluid : null,
+			x: node.x,
+			y: node.y
+		});
+	}
+	const ids = new Set(nodes.map((node) => node.id));
+	const edges = [];
+	for (const [index, item] of root.edges.entries()) {
+		const edge = asRecord(item);
+		if (!edge || typeof edge.id !== "string") return {
+			ok: false,
+			error: `Edge ${index + 1} has no id.`
+		};
+		if (typeof edge.a !== "string" || typeof edge.b !== "string" || !ids.has(edge.a) || !ids.has(edge.b)) return {
+			ok: false,
+			error: `${edge.id} points at a missing node.`
+		};
+		if (typeof edge.relation !== "string" || !RELATIONS.has(edge.relation)) return {
+			ok: false,
+			error: `${edge.id} has an unknown relation.`
+		};
+		if (typeof edge.flow !== "string" || !FLOWS.has(edge.flow)) return {
+			ok: false,
+			error: `${edge.id} has an unknown flow.`
+		};
+		edges.push({
+			id: edge.id,
+			a: edge.a,
+			b: edge.b,
+			relation: edge.relation,
+			fluid: typeof edge.fluid === "string" ? edge.fluid : null,
+			flow: edge.flow
+		});
+	}
+	return {
+		ok: true,
+		graph: {
+			id: root.id,
+			title: root.title,
+			sheet: typeof root.sheet === "string" ? root.sheet : root.id,
+			rev: typeof root.rev === "string" ? root.rev : "A",
+			fluids,
+			nodes,
+			edges
+		}
+	};
+}
+var SHUTDOWN = "Shutdown and safe the stand.";
+function rank(expression) {
+	if (expression.includes("!=")) return 3;
+	if (expression.includes("MEOP") || expression.includes("REG_SET")) return 2;
+	return 1;
+}
+function shutdownAction() {
+	return SHUTDOWN;
+}
+function findingsFor(graph) {
+	const aborts = [];
+	const hardware = [];
+	const seen = /* @__PURE__ */ new Set();
+	const pushAbort = (card) => {
+		if (seen.has(card.expression)) return;
+		seen.add(card.expression);
+		aborts.push(card);
+	};
+	for (const tank of graph.nodes) {
+		if (tank.type !== "tank") continue;
+		const tag = displayTag(tank);
+		const pt = ptTagOn(graph, tank.id);
+		if (!pt) {
+			hardware.push({
+				id: `tank-pt:${tank.id}`,
+				text: `Add a pressure transducer on ${tag}.`,
+				enables: "PT > MEOP"
+			});
+			continue;
+		}
+		pushAbort({
+			id: `meop:${tank.id}`,
+			expression: `${pt} > MEOP`,
+			detail: `Above maximum expected operating pressure on ${tag}.`
+		});
+		if ((tank.fluid === "nitrous" || tank.fluid === "oxygen") && !ttOn(graph, tank.id)) hardware.push({
+			id: `tt:${tank.id}`,
+			text: `Add a temperature sensor on ${tag}. A pressure comparison alone drifts with ${tank.fluid} temperature.`,
+			enables: null
+		});
+	}
+	for (const node of graph.nodes) {
+		if (node.type !== "check_valve" && node.type !== "regulator") continue;
+		const tag = displayTag(node);
+		const sides = throughSides(graph, node.id);
+		if (!sides.ok) continue;
+		const up = nearestPt(graph, sides.up, "upstream");
+		const down = nearestPt(graph, sides.down, "downstream");
+		if (up && down) pushAbort({
+			id: `rev:${node.id}`,
+			expression: `${down} > ${up}`,
+			detail: node.type === "check_valve" ? `Downstream pressure above upstream pressure across ${tag}.` : `Outlet pressure above inlet pressure across ${tag}.`
+		});
+		else if (up && !down) hardware.push({
+			id: `miss-down:${node.id}`,
+			text: `Add a pressure transducer downstream of ${tag}.`,
+			enables: `PT-downstream > ${up}`
+		});
+		else if (down && !up) hardware.push({
+			id: `miss-up:${node.id}`,
+			text: `Add a pressure transducer upstream of ${tag}.`,
+			enables: `${down} > PT-upstream`
+		});
+		else hardware.push({
+			id: `miss-both:${node.id}`,
+			text: `Add pressure transducers on both sides of ${tag}.`,
+			enables: "PT-downstream > PT-upstream"
+		});
+		if (node.type === "regulator") {
+			if (down) pushAbort({
+				id: `reg:${node.id}`,
+				expression: `${down} > REG_SET`,
+				detail: `Outlet of ${tag} above its set pressure.`
+			});
+			else hardware.push({
+				id: `reg-miss:${node.id}`,
+				text: `Add a pressure transducer on the outlet of ${tag}.`,
+				enables: "PT-outlet > REG_SET"
+			});
+		}
+	}
+	for (const node of graph.nodes) {
+		if (node.type !== "actuated_valve") continue;
+		const tag = displayTag(node);
+		if (!node.hasLimitSwitch || !node.tag?.trim()) hardware.push({
+			id: `limit-miss:${node.id}`,
+			text: `Add a limit switch on ${tag}.`,
+			enables: node.tag?.trim() ? `${node.tag.trim()}-LSW != ${node.tag.trim()}-CMD` : "LSW != CMD"
+		});
+		else pushAbort({
+			id: `limit:${node.id}`,
+			expression: `${node.tag.trim()}-LSW != ${node.tag.trim()}-CMD`,
+			detail: "Limit switch does not match the command."
+		});
+	}
+	aborts.sort((a, b) => rank(a.expression) - rank(b.expression) || a.expression.localeCompare(b.expression));
+	return {
+		aborts,
+		hardware
+	};
+}
+var y = 390;
+function tank(partial) {
+	return {
+		type: "tank",
+		failState: "none",
+		kind: "boundary",
+		hasLimitSwitch: false,
+		inLine: false,
+		synthetic: false,
+		y,
+		...partial
+	};
+}
+function pt(partial) {
+	return {
+		type: "pressure_transducer",
+		failState: "none",
+		kind: "instrument",
+		hasLimitSwitch: false,
+		inLine: partial.inLine ?? false,
+		synthetic: false,
+		...partial
+	};
+}
+function valve(partial) {
+	return {
+		kind: "process",
+		hasLimitSwitch: partial.hasLimitSwitch ?? false,
+		inLine: false,
+		synthetic: partial.synthetic ?? false,
+		y,
+		...partial
+	};
+}
+function line(id, a, b, fluid, flow, relation = "process") {
+	return {
+		id,
+		a,
+		b,
+		relation,
+		fluid,
+		flow
+	};
+}
+var FIXTURES = [
+	{
+		id: "nitrous-run",
+		title: "Nitrous run line",
+		sheet: "P-1300",
+		rev: "A",
+		fluids: [{
+			id: "nitrous",
+			label: "Nitrous",
+			ink: "ox"
+		}],
+		nodes: [
+			tank({
+				id: "TK-1301",
+				tag: "TK-1301",
+				fluid: "nitrous",
+				x: 150
+			}),
+			pt({
+				id: "NPT-1301",
+				tag: "NPT-1301",
+				fluid: "nitrous",
+				x: 150,
+				y: 150
+			}),
+			valve({
+				id: "PV-1301",
+				tag: "PV-1301",
+				type: "solenoid_valve",
+				failState: "NC",
+				fluid: "nitrous",
+				x: 390
+			}),
+			valve({
+				id: "CV-1301",
+				tag: "CV-1301",
+				type: "check_valve",
+				failState: "none",
+				fluid: "nitrous",
+				x: 600
+			}),
+			pt({
+				id: "NPT-1302",
+				tag: "NPT-1302",
+				fluid: "nitrous",
+				x: 790,
+				y,
+				inLine: true
+			}),
+			valve({
+				id: "MV-1301",
+				tag: "MV-1301",
+				type: "actuated_valve",
+				failState: "none",
+				fluid: "nitrous",
+				x: 960,
+				hasLimitSwitch: false
+			}),
+			{
+				id: "INJ-1301",
+				tag: "INJ-1301",
+				type: "injector",
+				failState: "none",
+				kind: "boundary",
+				hasLimitSwitch: false,
+				inLine: false,
+				synthetic: false,
+				fluid: "nitrous",
+				x: 1120,
+				y
+			}
+		],
+		edges: [
+			line("n-tk-pv", "TK-1301", "PV-1301", "nitrous", "a_to_b"),
+			line("n-tk-pt", "TK-1301", "NPT-1301", "nitrous", "either", "instrument_tap"),
+			line("n-pv-cv", "PV-1301", "CV-1301", "nitrous", "a_to_b"),
+			line("n-cv-pt", "CV-1301", "NPT-1302", "nitrous", "unknown"),
+			line("n-pt-mv", "NPT-1302", "MV-1301", "nitrous", "unknown"),
+			line("n-mv-inj", "MV-1301", "INJ-1301", "nitrous", "a_to_b")
+		]
+	},
+	{
+		id: "ethanol-feed",
+		title: "Ethanol feed",
+		sheet: "P-2100",
+		rev: "A",
+		fluids: [{
+			id: "ethanol",
+			label: "Ethanol",
+			ink: "fuel"
+		}],
+		nodes: [
+			tank({
+				id: "FT-2101",
+				tag: "FT-2101",
+				fluid: "ethanol",
+				x: 160
+			}),
+			pt({
+				id: "FPT-2101",
+				tag: "FPT-2101",
+				fluid: "ethanol",
+				x: 160,
+				y: 150
+			}),
+			valve({
+				id: "UNLAB-valve-001",
+				tag: null,
+				type: "solenoid_valve",
+				failState: "NC",
+				fluid: "ethanol",
+				x: 420,
+				synthetic: true
+			}),
+			valve({
+				id: "CV-2101",
+				tag: "CV-2101",
+				type: "check_valve",
+				failState: "none",
+				fluid: "ethanol",
+				x: 660
+			}),
+			valve({
+				id: "MV-2101",
+				tag: "MV-2101",
+				type: "actuated_valve",
+				failState: "none",
+				fluid: "ethanol",
+				x: 900,
+				hasLimitSwitch: false
+			}),
+			{
+				id: "INJ-2101",
+				tag: "INJ-2101",
+				type: "injector",
+				failState: "none",
+				kind: "boundary",
+				hasLimitSwitch: false,
+				inLine: false,
+				synthetic: false,
+				fluid: "ethanol",
+				x: 1100,
+				y
+			}
+		],
+		edges: [
+			line("e-tk-v", "FT-2101", "UNLAB-valve-001", "ethanol", "a_to_b"),
+			line("e-tk-pt", "FT-2101", "FPT-2101", "ethanol", "either", "instrument_tap"),
+			line("e-v-cv", "UNLAB-valve-001", "CV-2101", "ethanol", "a_to_b"),
+			line("e-cv-mv", "CV-2101", "MV-2101", "ethanol", "a_to_b"),
+			line("e-mv-inj", "MV-2101", "INJ-2101", "ethanol", "a_to_b")
+		]
+	},
+	{
+		id: "gn2-reg",
+		title: "GN2 regulator",
+		sheet: "P-2200",
+		rev: "A",
+		fluids: [{
+			id: "nitrogen",
+			label: "Nitrogen",
+			ink: "press"
+		}],
+		nodes: [
+			tank({
+				id: "TK-2201",
+				tag: "TK-2201",
+				fluid: "nitrogen",
+				x: 150
+			}),
+			pt({
+				id: "NPT-2201",
+				tag: "NPT-2201",
+				fluid: "nitrogen",
+				x: 150,
+				y: 150
+			}),
+			valve({
+				id: "REG-2201",
+				tag: "REG-2201",
+				type: "regulator",
+				failState: "none",
+				fluid: "nitrogen",
+				x: 430
+			}),
+			{
+				id: "TEE-2201",
+				tag: null,
+				type: "tee",
+				failState: "none",
+				kind: "junction",
+				hasLimitSwitch: false,
+				inLine: false,
+				synthetic: true,
+				fluid: "nitrogen",
+				x: 680,
+				y
+			},
+			pt({
+				id: "NPT-2202",
+				tag: "NPT-2202",
+				fluid: "nitrogen",
+				x: 680,
+				y: 160
+			}),
+			valve({
+				id: "SV-2201",
+				tag: "SV-2201",
+				type: "solenoid_valve",
+				failState: "NC",
+				fluid: "nitrogen",
+				x: 900
+			}),
+			{
+				id: "HDR-2201",
+				tag: "HDR-2201",
+				type: "header",
+				failState: "none",
+				kind: "boundary",
+				hasLimitSwitch: false,
+				inLine: false,
+				synthetic: false,
+				fluid: "nitrogen",
+				x: 1100,
+				y
+			}
+		],
+		edges: [
+			line("g-tk-reg", "TK-2201", "REG-2201", "nitrogen", "a_to_b"),
+			line("g-tk-pt", "TK-2201", "NPT-2201", "nitrogen", "either", "instrument_tap"),
+			line("g-reg-tee", "REG-2201", "TEE-2201", "nitrogen", "a_to_b"),
+			line("g-tee-pt", "TEE-2201", "NPT-2202", "nitrogen", "either", "instrument_tap"),
+			line("g-tee-sv", "TEE-2201", "SV-2201", "nitrogen", "a_to_b"),
+			line("g-sv-hdr", "SV-2201", "HDR-2201", "nitrogen", "a_to_b")
+		]
+	}
+];
+function kindFor(type) {
+	if (type === "tank" || type === "injector" || type === "header" || type === "vent") return "boundary";
+	if (type === "tee" || type === "cross") return "junction";
+	if (type === "pressure_transducer" || type === "temperature_transducer") return "instrument";
+	return "process";
+}
+/** Turn one model read into a graph. Drops dangling endpoints and turns a lone transducer line into a tap. */
+function acceptExtract(input) {
+	const root = asRecord(input);
+	if (!root || !Array.isArray(root.nodes)) return {
+		ok: false,
+		error: "The sheet read had no components."
+	};
+	const nodes = [];
+	const seen = /* @__PURE__ */ new Set();
+	for (const item of root.nodes) {
+		const node = asRecord(item);
+		if (!node || typeof node.id !== "string") continue;
+		const id = node.id.trim();
+		if (!id || seen.has(id)) continue;
+		const type = typeof node.type === "string" && NODE_TYPES.has(node.type) ? node.type : "unknown";
+		const tag = typeof node.tag === "string" && node.tag.trim() ? node.tag.trim() : null;
+		const kind = typeof node.kind === "string" && KINDS.has(node.kind) ? node.kind : kindFor(type);
+		seen.add(id);
+		nodes.push({
+			id,
+			tag,
+			type,
+			kind,
+			failState: node.failState === "NC" || node.failState === "NO" ? node.failState : "none",
+			hasLimitSwitch: node.hasLimitSwitch === true,
+			inLine: false,
+			synthetic: !tag && (kind === "process" || kind === "junction"),
+			fluid: typeof node.fluid === "string" && node.fluid.trim() ? node.fluid.trim() : null,
+			x: typeof node.x === "number" ? Math.min(100, Math.max(0, node.x)) * 10 : 0,
+			y: typeof node.y === "number" ? Math.min(100, Math.max(0, node.y)) * 10 : 0
+		});
+	}
+	if (nodes.length === 0) return {
+		ok: false,
+		error: "The sheet read had no components."
+	};
+	const ids = new Set(nodes.map((node) => node.id));
+	const edges = [];
+	const rawEdges = Array.isArray(root.edges) ? root.edges : [];
+	for (const item of rawEdges) {
+		const edge = asRecord(item);
+		if (!edge || typeof edge.a !== "string" || typeof edge.b !== "string") continue;
+		if (!ids.has(edge.a) || !ids.has(edge.b) || edge.a === edge.b) continue;
+		const relation = typeof edge.relation === "string" && RELATIONS.has(edge.relation) ? edge.relation : "process";
+		const flow = typeof edge.flow === "string" && FLOWS.has(edge.flow) ? edge.flow : "unknown";
+		edges.push({
+			id: `e${edges.length + 1}`,
+			a: edge.a,
+			b: edge.b,
+			relation,
+			fluid: typeof edge.fluid === "string" ? edge.fluid : null,
+			flow: relation === "instrument_tap" ? "either" : flow
+		});
+	}
+	for (const node of nodes) {
+		if (node.type !== "pressure_transducer" && node.type !== "temperature_transducer") continue;
+		const touching = edges.filter((edge) => edge.relation === "process" && (edge.a === node.id || edge.b === node.id));
+		if (touching.length === 1 && touching[0]) {
+			touching[0].relation = "instrument_tap";
+			touching[0].flow = "either";
+			node.kind = "instrument";
+			node.inLine = false;
+		} else if (touching.length >= 2) {
+			node.inLine = true;
+			node.kind = "instrument";
+		}
+	}
+	return {
+		ok: true,
+		graph: {
+			id: "upload",
+			title: typeof root.title === "string" && root.title.trim() ? root.title.trim() : "Uploaded sheet",
+			sheet: "upload",
+			rev: "A",
+			fluids: [],
+			nodes,
+			edges
+		}
+	};
+}
+var COMPARISON = /^([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)* > (?:MEOP|REG_SET|[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*)|[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-LSW != [A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-CMD)$/;
+var BANNED = /\b\d+(?:\.\d+)?\s*(?:psi|bar|mpa|kpa)\b|gpd|gumbel|percentile|peak-over|redraw|attitude|thrust vector/i;
+function keepComparisons(lines, sensors) {
+	const allowed = new Set(sensors);
+	const aborts = [];
+	const dropped = [];
+	for (const raw of lines) {
+		const line = raw.trim();
+		if (!line) continue;
+		if (!COMPARISON.test(line)) {
+			dropped.push(line);
+			continue;
+		}
+		if (!line.split(/ > | != /).every((tag) => tag === "MEOP" || tag === "REG_SET" || allowed.has(tag)) || aborts.includes(line)) dropped.push(line);
+		else aborts.push(line);
+	}
+	return {
+		aborts,
+		dropped
+	};
+}
+function keepHardware(lines) {
+	const hardware = [];
+	const dropped = [];
+	for (const raw of lines) {
+		const line = raw.trim();
+		if (!line) continue;
+		if (COMPARISON.test(line) || BANNED.test(line)) dropped.push(line);
+		else hardware.push(line);
+	}
+	return {
+		hardware,
+		dropped
+	};
+}
+//#endregion
+export { issuesFor as a, nodeById as c, shutdownAction as d, spliceInline as f, withTag as h, graphForPrompt as i, parseGraph as l, withLimit as m, acceptExtract as n, keepComparisons as o, withEdgeFlow as p, findingsFor as r, keepHardware as s, FIXTURES as t, sensorLines as u };

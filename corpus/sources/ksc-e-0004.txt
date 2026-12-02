@@ -1,0 +1,134 @@
+SOURCE KSC-STD-E-0004B
+URL https://standards.nasa.gov/sites/default/files/standards/KSC/B/1/ksc-std-e-0004b_chg_1.pdf
+
+KSC-STD-E-0004
+Revision B, Change 1
+12
+4.3.4 Warning Label
+All switching devices that are not sealed, as specified in 4.3.2 of this standard, shall have a
+warning label legibly and permanently affixed. The warning label shall read as follows: "NOT
+EXPLOSIONPROOF." The label shall be placed on the component assembly so that it is
+conspicuous after normal mounting, preferably near the nameplate or part number.
+4.3.5 Current and Voltage Rating
+Switching devices shall be rated a minimum of 3 A resistive load or 1.5 A inductive load at
+28 VDC for 10,000 cycles of operation.
+4.3.6 Voltage Drops
+Under a rated resistive load as specified in 4.3.5, the associated load and contact drop shall not
+exceed 0.3 V. The vendor shall certify that the design is capable of retaining a voltage drop of
+less than 0.5 V after 10,000 cycles of operation. The switching device shall function, as required,
+to enable testing of all contacts. Measurements shall be taken at the terminals of a connector
+mated with the component connector while the maximum-rated load current is maintained. (See
+Figure 1.)
+Voltage Drop Test Procedure - Connections shall be made from the negative terminal of the
+power source to wire well A of the mating connector. The negative voltmeter probe shall be
+attached to wire well A for reading with the sensor switch element deactuated. Connections from
+the power source negative and the meter probe shall be removed from the mating connector of
+wire A and shall be connected to wire well C for reading after the sensor switch has been
+actuated. The rheostat shall be in the position where there is the greatest resistance and lowest
+current; and the power switch shall be actuated or deactuated properly before closing the power
+switch for each contact test. The rheostat resistance shall be slowly decreased until the current
+increases to the switch element's rated current. The voltage drop readings shall be taken at this
+time. (See Figure 1.)
+Figure 1. Typical Voltage Drop Test Setup
+KSC-STD-E-0004
+Revision B, Change 1
+13
+4.3.7 Switching Assemblies Requiring a Power Source
+Switching assemblies such as proximity, photo/mechanical, or others requiring a power source to
+operate an amplifier or other electrical conversion within the device shall be capable of operating
+continuously at an input voltage of 18 VDC to 36 VDC.
+4.4 Position Indicators
+4.4.1 Sensor Position Indication
+A position indication shall be made by the positive actuation of a sensing device or switch
+operated by pressure, presence, or influence (mechanical, magnetic, or electromagnetic). In no
+case shall a lack or absence of actuation be used to make an assumption about the position
+indication. For example, an indication of a closed valve can only be given by a switch that is
+actuated by the valve being in the closed position (using a tolerance as applicable). The normally
+open contacts of the switch would thus be closed. Either the normally closed contacts or the
+normally open contacts of this switch may be used in various circuits but never to indicate
+anything other than that the valve is in the closed position. An assumption may be made about
+the open position of the valve based on the normally closed contacts of the same switch upon its
+deactuation. If more than one position indication is desired, an indicating device for each
+position shall be actuated when the component attains that position.
+4.4.2 Sensor Actuation
+Cam-type devices may be used to actuate sensors as long as positive actuation of each position
+sensor is attained at the indicating position of the sensor. Cam detente linkages shall not be used
+to deactuate sensors at the indicating position of the sensors. For a component positioned by an
+actuating or piloting device that is either part of the assembly or separate, the positions of the
+component shall be indicated by sensors directly actuated by the position of the component.
+4.4.3 Independence of Circuits
+Single-contact connectors shall not be used to accommodate part of a circuit if other parts of the
+same circuit are connected to any other connector or its component parts. Grounding (if
+specified) shall be wired to the last connector pin. In no case shall ground or frame connections
+be connected to any switch circuit, coil, actuating, or sensing device. All actuating, sensing, and
+indicating circuits shall be insulated from the frame or ground by a minimum of 20 megohms
+(MΩ), measured at a potential of 500 VDC.
+4.4.4 Operating Voltage Requirements
+Position indicators shall function with any applied voltage from 18 VDC to 36 VDC.
+KSC-STD-E-0004
+Revision B, Change 1
+14
+4.5 Potting Compound
+4.5.1 Material
+The material and procedure for potting the rear of connectors and for covering connections of
+switches shall be epoxy as specified in KSC-STD-132. Where it is impossible for epoxy to
+adhere to components, transparent polyurethane shall be used in accordance with KSC-STD-132.
+For special applications, it may be necessary to use other materials as specified on the individual
+control drawings and authorized by the responsible design organization.
+4.5.2 Molds
+Dimensions and shapes of molds may vary for different applications, except that strain relief
+must be maintained from the connection joint to the wire insulation.
+4.5.3 Coverage
+All potting, molding, and conformal coating of wiring and connections within any enclosure not
+sealed in accordance with the Grade A standards specified in KSC-S-126 shall be capable of
+withstanding salt water or an explosive gas mixture leaking into and filling the enclosure.
+4.6 Electrical Connectors
+4.6.1 Standard Connectors
+Unless otherwise specified, electrical connections to electromechanical components shall be
+made by using connectors in accordance with SAE AS50151, as required by the physical design
+of the unit and the maximum allowable number of contacts (six per connector).
+KSC-STD-E-0004
+Revision B, Change 1
+15
+4.6.2 Hermetically Sealed Units
+Where hermetic sealing to a steel component body is required, the connector shall be 300 series,
+weldable stainless steel, passivated after being welded to the component, and hermetically sealed
+in accordance with the Grade A standards specified in KSC-S-126. The insulator shall be
+hermetically sealed to the shell structure and pins with fused glass. The pin contacts shall be 300
+series stainless steel or shall be made of a comparable material such as a corrosion-resistant,
+nonmagnetic metal with an outer plating of 0.0005-inch nickel. Pin dimensions shall meet the
+inspection requirements of 75M13302.
+4.6.3 Connector Insulation
+Connectors that have metal dissimilar to that of the connector mounting area on the component
+assembly shall be insulated from the mounting surface by use of polychloroprene gaskets, in
+accordance with drawing 75M13308, KSC-STD-E-0022, and polychlorotrifluoroethylene
+hardware bushings as required to obtain a minimum of 20 MΩ insulation at a potential of 500
+VDC between the connector body and the component body. Connector mounting hardware shall
+be secured from vibration by using (1) a sealing compound that meets the requirements of
+AN0131 of ASTM-D5363 or (2) a corrosion-resistant lockwire insulated with
+polytetrafluoroethylene tubing to prevent the lockwire from causing an electrical short between
+the hardware and the connector. Therefore, caution should be exercised to ensure all internal
+wiring and subenclosures are within the intent of this standard (4.3.2).
+4.7 Pin Functions
+4.7.1 Single Solenoid With a 2-Pin Connector
+The connector terminating the solenoid coil shall be designated J1. The lead from the innermost
+winding layer shall be connected to pin A of the connector (negative), and the lead from the
+outermost winding layer shall be connected to pin B of the connector (positive). (See Figure 2.)
+KSC-STD-E-0004
+Revision B, Change 1
+16
+Figure 2. Single Solenoid With 2-Pin Connector
+4.7.1.1 Single Solenoid and Indicator Switch With 2-Pin and 3-Pin Connectors
+In a single solenoid application (if a second connector is added to accommodate a position
+indicator switch), the first connector (J1) shall be wired as specified in 4.7.1. The added
+connector shall be a 3-pin connector and shall be compatible with the following external circuitry
+(see Figure 3): pin B shall be the switch common, pin C shall be a closed circuit to pin B when
+the solenoid is energized, and pin A shall be a closed circuit to pin B when the solenoid is
+deenergized.
+4.7.1.2 Explanation of Operation
+When the solenoid is deenergized, the return spring keeps the poppet and the position sensor
+switch positioned as shown in Figure 3, and pressure port hole 1 and out port hole 2 are closed.
+When the solenoid is energized, the armature is attracted toward the core of the coil, moving the
+poppet to the right, allowing the pressure from port 1 to pass out of port 2, actuating the sensor
+switch to connect J2 pin B to J2 pin C, and compressing the return spring. Conditions return to
+those shown in Figure 3 when the solenoid is deenergized.

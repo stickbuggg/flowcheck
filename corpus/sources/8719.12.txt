@@ -1,0 +1,32 @@
+SOURCE NASA-STD-8719.12B
+URL https://standards.nasa.gov/standard/NASA/NASA-STD-871912
+
+1 62.2
+1,500,000 h 1800 594 223
+680,385.0 h 548.6 180.8 67.8
+2,000,000 h 1800 626 235
+907,180.0 h 548.6 190.4 70.5
+3,000,000 h 1800 673 252
+1,360,770.0 h 548.6 204.7 75.8
+5,000,000 h 1800 737 276
+2,267,950.0 h 548.6 224.2 83
+7,000,000 h 1800 782 293
+3,175,130.0 h 548.6 237.9 88
+10,000,000 h 1800 832 312
+4,535,900.0 h 548.6 253.3 93.7
+(Reference: DESR 6055.09_DAFMAN 91-201)
+NOTES:
+a Positive measures shall be taken to prevent mixing of hydrogen or hydrazines and adjacent oxidizers in the
+event of a leak or spill.
+b Distances are necessary to provide reasonable protection from fragments of tanks or equipment that are
+expected to be thrown in event of a vapor phase explosion.
+c English EQNs (W in lbs, Distance in ft)
+W < 10,000 lbs: Unprotected Distance = 600 ft
+10,000 < W  265,000 lbs: Unprotected Distance = 28*W1/3
+W > 265,000 lbs: Unprotected Distance = 1,800 ft
+603 ft < Unprotected Distance < 1,798 ft: W = (Unprotected Distance/28)3
+ Metric EQNs (W in kg, Distance in m)
+W < 4,535.9 kg:
+4,535.9 kg <W ≤ 120,201.4kg:
+W > 120,201.4 kg:
+Unprotected

@@ -1,0 +1,375 @@
+SOURCE KSC-STD-Z-0009D
+URL https://standards.nasa.gov/sites/default/files/standards/KSC/D/0/ksc-std-z-0009_rev_d.pdf
+
+KSC-STD-Z-0009
+Revision D
+10
+ASTM A967 Standard Specification for Chemical Passivation
+Treatments for Stainless Steel Parts
+ASTM B575 Standard Specification for Low-Carbon Nickel-
+Chromium-Molybdenum, Low-Carbon Nickel-
+Chromium-Molybdenum-Copper, Low-Carbon
+Nickel-Chromium-Molybdenum-Tantalum, Low-
+Carbon Nickel-Chromium-Molybdenum-Tungsten,
+and Low-Carbon Nickel-Molybdenum-Chromium
+Alloy Plate, Sheet, and Strip
+ASTM C549 Standard Specification for Perlite Loose Fill
+Insulation
+ASTM D1193 Standard Specification for Reagent Water
+ASTM D4745 Standard Classification System and Basis for
+Specification for Filled Polytetrafluoroethlyene
+(PTFE) Molding and Extrusion Materials Using
+ASTM Methods
+ASTM D7194 Standard Specification for Aerospace Parts
+Machined from Polychlorotrifluoroethylene
+(PCTFE)
+NFPA 55 National Fire Protection Association – Compressed
+Gases and Cryogenic Fluids Code
+NFPA 70 National Fire Protection Association - National
+Electric Code
+ISO 14952 Space systems — Surface cleanliness of fluid
+systems
+3. GENERAL DESIGN REQUIREMENTS
+All provisions and requirements of KSC-DE-512-SM will be followed in the design of new
+equipment, and in the modification of equipment designed in accordance with this standard.  In
+the event of a conflict with the requirements of KSC-DE-512-SM, and any lower-level
+document, KSC-DE-512-SM will take precedence unless lower-level document imposes more
+stringent requirements.
+In addition with this standard, cryogenic GS shall conform to the requirements of NFPA 55.
+3.1 Vent, Drain and Purge System Design
+a. Vent lines will be provided at the system high points.
+KSC-STD-Z-0009
+Revision D
+11
+b. The vent system will be equipped with either a GN2 or GHe purge system designed to
+dissipate a static fire and prevent atmospheric intrusion.
+c. Drain lines will be connected at system low points and sloped to drain all liquid from
+the system.
+d. Purge gas for hydrogen systems in their operational configuration shall be GHe.
+When GN2 is used in hydrogen systems for either maintenance, to dissipate a static fire
+or to prevent atmospheric intrusion, particular care must be exercised to prevent
+nitrogen migration upstream of the vent.  GHe purging and subsequent system
+sampling will be required to verify GN2 content is reduced to acceptable levels.
+e. Purge gas for oxygen systems shall be either GN2 or GHe.
+GN2 is preferred based on cost and availability.
+f. Neither GN2 nor LN2 will be introduced into any LH2 line without a minimum of two
+closed isolation valves from the hydrogen source.
+Design intent is to provide double block, or isolation, precluding nitrogen from being
+introduced into hydrogen systems during hydrogen operations.  Nitrogen will solidify
+when exposed to liquid hydrogen temperatures.
+g. Mixing of media between common purge lines will be precluded by use dual check
+valves with test ports in-between to prevent backflow from a system into a purge
+distribution manifold.
+For example, the installation of dual check valves at the connection point where either
+nitrogen (for LO2 system only) or helium gas is used to purge a LO2 or LH2 line.
+Design intent for dual check valves to preclude either LO2 or LH2 migrating too far
+into purge supply system.
+3.2 Fluid System Cleanliness
+Ports should be provided for cleaning and inspection especially in dead-ended sections and dirt
+traps.  Installation of isolation valves, blind flanges or other methods to facilitate maintenance
+(e.g. systems cleaning) should be considered.
+Cryogenic GS installed downstream of final filter will meet, as a minimum, the fluid purity and
+particulate requirements established by the Program for the flight hardware.   Other cryogenic
+GS shall be cleaned in accordance with KSC-DE-512-SM to the following fluid system
+cleanliness levels.
+3.2.1 Cryogenic Fuel Systems
+a. Storage vessels, piping, flex hoses and components of Launch Pad Element including
+vent systems, clean to level visibly clean (VC).
+b. For components, piping and flex hoses upstream of final filter and for vent systems,
+clean to level 300.
+KSC-STD-Z-0009
+Revision D
+12
+3.2.2 Cryogenic Oxidizer Systems
+a. Storage vessels, piping, flex hoses and components of Launch Pad Element including
+vent systems, clean to 1000A.
+b. For components, piping and flex hoses upstream of final filter and for vent systems,
+clean to level 300A.
+3.2.3 Inert Cryogenic Fluid Systems
+Components, piping, and flex hoses, clean to level 1000.
+3.2.4 Vacuum-Jacketed Pipe Field Closure Cans
+Prior to installation, field cans shall be cleaned in accordance with ISO 14952 to Visibly Clean
+(VC) using cleaning agents that will not off-gas under vacuum conditions. Cleanliness will be
+maintained during installation.
+3.2.5 Cryogenic Purge Gas System Design
+GN2 and GH3 systems used for purging cryogenic systems shall meet the requirements of KSC-
+STD-Z-0005.
+3.2.6 Flushing
+All flushing will be toward the system low point.
+3.3 Useful Service Life
+When useful service life of GS designs is not specified by the Program, designs will meet a
+minimum 20-year service life when exposed to the environmental conditions given in
+NASA/TM-2008-215633.
+3.4 Cyclic Service Life
+Cryogenic piping and components will be designed to withstand 7000 pressure and thermal
+cycles over the useful service life of the hardware without damage to structure, assemblies, or
+components.
+a. Pressure cycle defined as from ambient to MAWP, or Design Pressure, and return to
+ambient.
+b. Thermal cycles defined as from ambient to minimum design temperature and then re-
+turn to ambient.
+KSC-STD-Z-0009
+Revision D
+13
+4. DETAILED DESIGN REQUIREMENTS
+4.1 Piping Systems
+a. Installed piping systems will be capable of being completely drained, or trapped
+sections will have manual drain vent plumbing.
+b. Relief valves, pressure ports, and temperature ports will be designed to minimize
+conduction (i.e. heat leak) into the piping systems.
+4.1.1 Piping
+4.1.1.1 Double Wall Piping
+a. Outer line, or jacket, pipe shall be austenitic stainless steel dual grade 316/316L (UNS
+31600/UNS 31603) in accordance with ASTM A312.
+Given the natural humid, ocean-side and launch-induced i.e. (SRM residue)
+environments experienced at KSC, 316/316L is selected over 304/304L because of its
+enhanced corrosion resistant properties.
+b. All inner line welds and all outer line welds attached to the inner line shall meet the
+requirements for severe cyclic service per ASME B31.3.
+Inner line welds that cannot produce a readable or interpretable radiograph shall be
+reviewed on a weld-by-weld basis.  In addition to visual examination in accordance
+with ASME B31.3, welds shall successfully complete alternative nondestructive test
+methods such as pressure/leak testing, cold shock and MSLT at a minimum.
+c. All outer line welds including welded field closure cans shall meet the requirements for
+normal fluid service per ASME B31.3, and shall be 100% dye penetrant examined.
+Outer jacket welds that cannot be radiographically examined shall be reviewed on a
+weld-by-weld basis.  Welds shall complete 100% VT, 100% PT examination, and MSLT
+testing at a minimum.
+4.1.1.2 Vacuum-Jacketed (VJ) Piping
+Piping in direct contact with cryogenic fluid, or gas, will be VJ design and constructed with an
+inner and outer line, or jacket, separated by a vacuum annular space except where insulated
+single-wall piping is allowed per this standard.
+a. Helium shall not be permitted in the annular space.
+Helium mass spectrometer leak testing is performed on inner pipe and outer jacket
+welds.  From engineering experience, helium introduced into the annular space of VJ
+components has been found to be difficult to remove.  Annular space must be free of
+helium in order to obtain an accurate leak test result.
+b. For VJ piping and components, the specified design pressure will be coincident with
+full vacuum (.01 torr) in the annular space.
+KSC-STD-Z-0009
+Revision D
+14
+c. When selecting the inner-line wall thickness the thermal mass required to be cooled and
+the solid conduction heat leak will be considered to minimize line chilldown
+requirements.
+Schedule 5 and 10 are commonly used for this application.
+d. Welds located in, or exposed to, the vacuum annulus shall not be dye penetrant
+inspected.
+e. The outer jacket piping and bellows will be designed for external pressure of 14.7 psia
+with .01 torr (full vacuum) annular space pressure, and for an annular space (internal)
+pressure of 35 psia with 14.7 psia external pressure.
+f. Each section of VJ pipe and field welded vacuum closure can will be equipped with a
+vacuum valve assembly conforming to 79K14672, or Engineering directorate-approved
+equivalent assembly qualified in accordance with KSC-STD-G-0003.  The function of
+the vacuum valve assembly will be accomplished with a single penetration into the pipe
+annulus.  The assembly will be accessible for personnel to perform normal operations
+and maintenance.
+g. After system installation, visual observation for frost patterns will be performed and
+vacuum readings will be taken on a periodic basis to ensure proper system performance
+and track vacuum trends.  All operational vacuum sections shall be kept below 1000
+microns (at ambient temperature).
+4.1.1.2.1 VJ Metallic Bellows
+a. Expansion bellows are prohibited from being located in the inner line of VJ pipe.
+A concern is for failure, cyclic or otherwise, of the inner bellows, and the associated
+cost and schedule to remove and replace.
+b. Bellows will accommodate the movements between the inner and outer lines and will
+be located to minimize stress at fittings and welds.
+c. Longitudinal seams on expansion bellows shall be 100% radiographed, or by other
+volumetric examination approved by NASA M&P, prior to the forming process.
+Acceptance criteria shall meet the requirements of ASME B31.3 for severe cyclic
+conditions.
+d. Metallic bellows shall be designed in accordance with either ASME B31.3, appendix X,
+or Standards of the Expansion Joint Manufacturers Association (EJMA), as applicable.
+e. Bellows shall be single-ply construction using Hastelloy C22 (UNS N06022)
+conforming to ASTM B575, or engineering approved alternate material.
+4.1.1.2.2 VJ Field Joints
+a. Field VJ piping installations will accommodate a field welded vacuum closure can to
+enclose the inner line terminations. Other insulators may be employed in the field joint
+enclosure instead of a vacuum, as long as the total heat leak (i.e. heat load, or thermal
+requirements) for the entire system are satisfied.
+KSC-STD-Z-0009
+Revision D
+15
+An example for an alternative insulator is the use of a passively insulated field can
+using aerogel insulation material beads/blankets with MLI and ambient pressure CO2
+backfill.
+b. Field VJ joints will include a minimum of 4 inches extra pipe length beyond joint for
+field fit up, and a closure ring welded to outer jacket.
+c. When inner pipe material is Invar, in accordance with this standard, consideration
+should be given to attaching either 304/304L or 316/316L stainless steel pipe stub ends
+to Invar pipe spool sections at planned field joint locations.  Stainless steel pipe ends
+will extend beyond outer jacket-to-inner pipe closeout such that no Invar pipe is
+exposed at field joint.
+Design intent is to protect the Invar from direct environmental (rain, humidity, salt,
+etc.) exposure by terminating the Invar pipe within the outer vacuum jacket, thus, only
+exposing the stainless steel pipe ends.  Corrosion of Invar pipe accelerates in this
+environment.
+d. Field weld closure can installation will not be performed until all field fabrication,
+including repairs, and examinations have been completed, and after satisfactory
+completion of cold shock and pressure/leak test of system installations.
+4.1.1.2.2.1 VJ Annual Space
+a. The inner line of VJ pipe will be supported with spacers that center it within the outer
+jacket, and minimize heat leakage and off-gassing.
+b. The thermal efficiency of the vacuum insulation will meet the overall system
+requirements.  Information pertaining to thermal performance testing of cryogenic
+insulation systems and guide for the use of thermal insulations can be found in ASTM
+C1774 and ASTM C740, respectively.
+c. A chemical gettering system consisting of desiccant, molecular sieve and hydrogen
+converter will be used to assist in maintaining required vacuum levels.  The molecular
+sieve packets will be held in place with stainless steel wire in accordance with
+AIA/NAS NASM20995.
+4.1.1.2.3 Gas-Filled Annual Space
+a. Double-wall piping with a sealed annulus filled with gas may be used in applications
+that require less stringent heat-leak levels, or where MLI and High Vacuum is not
+practical to achieve due to design/fabrication constraints or installation restrictions, but
+prevention of liquid air formation on the outer pipe is desired.  An annulus pressure
+monitoring device will be included if needed for long-term maintenance.  The gas will
+be high-purity Argon for LH2 service or high-purity carbon dioxide for LO2 service.
+For applications in locations subject to wide variations in ambient temperature (such as
+outdoors), this type of insulation system is difficult to monitor and troubleshoot.
+b. For these installations, either the outer jacket is rated to the same inner line design
+pressure, or pressure relief devices for the jackets will be provided.
+KSC-STD-Z-0009
+Revision D
+16
+4.1.1.3 Insulated Single-Wall Piping
+Insulated single wall piping may be used if concluded acceptable by the total system heat leak
+analysis for system performance, control, and safety.  The amount and type of thermal insulation
+(e.g. foams, cellular glass or aerogel blanket) will be determined from the system thermal
+requirements.  Adequate performance will be maintained while exposed to moisture, repeated
+cryogenic cycles, UV exposure, corrosion under insulation (CUI), vibration or mechanical
+impact and field conditions, and vacuum level degradation, as applicable.
+a. In LH2/GH2, LHe, LN2 or CGHe, the insulation will prevent the formation of liquid
+air.  If insulation cannot be used, then drip pans, or Engineering directorate-approved
+protective thermal wrap, or sleeve, will be furnished to protect high-carbon structural
+materials, electrical or instrumentation cables or other sensitive hardware located below
+piping from liquid air contact.  Design of the insulation system will include an analysis
+for each of the following basic considerations: long-term thermal effectiveness,
+mechanical integrity, environmental compatibility, and life-cycle operation and
+maintenance.
+4.1.2 Piping Material
+All new piping, with the exception given below, shall be austenitic stainless steel dual grade
+304/304L (UNS 30400/UNS 30403) or 316/316L (UNS 31600/UNS 31603) in accordance with
+ASTM A312.
+a. The use of seamless pipe is preferred when it is available.
+b. For straight seam welded pipe, seam welds shall require 100% radiographic
+examination.
+c. Seam welds and heat affected areas shall be cleaned and passivated in accordance with
+ASTM A967.
+4.1.2.1 Invar
+Invar (UNS K93603, 36% nickel-iron alloy) conforming to ASTM F1684 may be used for the
+inner pipe of VJ piping to minimize thermal contraction effects.
+Long-lead time and increased material costs should be considered and realized before specifying
+selection of Invar pipe.
+4.1.2.2 Aluminum
+All new aluminum pipe in accordance with ASTM B241 shall be a listed aluminum alloy
+meeting the design pressure and strength requirements in accordance with ASME B31.3.
+KSC-STD-Z-0009
+Revision D
+17
+4.1.3 Flanges and Fittings
+a. Pipe end flanges and fittings, including bayonets, shall be the same material and grade
+as the piping material to which they are attached.
+b. Stainless steel flange material shall be in accordance with ASTM A182.
+c. Aluminum flange material shall be in accordance with ASTM B247.
+d. Stainless steel pipe fittings, such as tees, elbows, crosses, or reducers, shall be in
+accordance with ASTM A403, class WP-S, WP-W or WP-WX.
+e. Aluminum pipe fittings shall be constructed of type WP6061 in accordance with ASTM
+B361.
+4.1.4 Mechanical End Connections
+Mechanical end connections in piping systems will be of the butt weld, hub, bayonet, or flanged
+design.  The use of brazed, expanded, mitered, slip-on, socket, cast, and iron fittings will not be
+used for VJ inner pipe lines. Flared tube KC fittings and straight threaded fittings with suitable
+O-ring packing may also be used.
+a. Butt-weld fitting designs shall meet the requirements of ASME B16.9 and B16.25.
+b. All flanged joints shall be either weld neck or lap-joint design in accordance with
+ASME B16.5.  A weld neck flange bolted to a lap joint flange should be used where
+necessary to allow correct bolt hole alignment between the two flanges.
+c. Flange facings shall be raised faced with concentric serrations in accordance with
+ASME B16.5.  Flanged joints using spiral wound or pressure energized type gaskets
+may have smooth raised faces.  Flat faces and spiral serrations are prohibited.  The
+following raised face flange serration dimensions have proven effective at KSC and
+will be selected based on system installation requirements:
+Table 1. Flange Serration Dimensions
+LO2 or LH2 LH2 Only
+Pitch (inches) 0.045 +/- .005 0.032 +/- .005
+Angle (degrees) 90 60
+Flat (inches) 0.005 max 0.008 max
+Depth (inches) 0.020 +/- .005 0.021 +/- .005
+d. Hub joints will be made as follows (in accordance with GP-425); KC159 butt weld
+hubs of type F316/316L material in accordance with ASTM A182, KC155 clamp
+assemblies of type F304 material in accordance with ASTM A182, and KC162 seal
+rings of Teflon-coated type 17-4PH material, and will be installed in accordance with
+KC163.
+KSC-STD-Z-0009
+Revision D
+18
+e. Bayonet end fittings shall be constructed from stainless steel material to same grade
+which they are attached. A low heat-leak design is needed. Analysis will include heat
+leak calculation for the appropriate warm side and cold side boundary temperatures.
+When using bayonets, mating male and female bayonet end fittings, including design
+pressure-rated caps, will also be procured.
+4.1.5 Fasteners
+a. Stainless steel stud bolt types used in KSC ML and pad cryogenic installations will be
+in accordance with 76K04875.
+b. For KSC ML and pad installations, pipe flange joint fasteners will be installed in
+accordance with 76K04892 for LO2 systems, and 76K04932 for LH2/GH2 systems.
+c. For cold gaseous helium and LN2 systems, adhere to same requirements as LO2.
+4.1.6 Gaskets
+Gaskets used in cryogenic systems at KSC will be fabricated in accordance with 76K04886.
+Gaskets will not be reused.
+4.2 Components
+a. Design of piping components shall be in accordance with ASME B31.3 for listed
+component standards.
+b. Components used in cryogenic GS will be fabricated using either type 304, 304L, 316
+or 316L stainless steel.
+4.2.1 Valves
+a. Unless pressure-temperature ratings are established by the method set forth in ASME
+B16.34, pressure design of valves will be qualified as requirement by ASME B31.3
+parts 304.7.2(c) and (d). Qualification via part ASME B31.3 304.7.2(e) will not be used
+to qualify components new to KSC.
+b. Valves will have PCTFE seat/seal conforming to ASTM D7194 and PTFE stem
+packing conforming to ASTM D4745.
+4.2.1.1 Pneumatic or Electrical-Mechanical Actuated (EMA) Valves
+a. The actuator will be capable of opening or closing the valve under full design flow and
+pressure.  A pneumatic actuator will be designed to function at 100 psig nominal, unless
+otherwise specified.  EMAs will be powered from 24 VDC and meet KSC-DE-512-SM
+EGSE design standards.
+b. Flow control will be capable of positioning and maintaining the valve at any setting
+between open and closed.
+KSC-STD-Z-0009
+Revision D
+19
+c. The actuator will have a fail-safe spring capable of returning the valve to its normal
+position under system operating conditions without pneumatic pressure or electrical
+power (for EMA’s).  The actuator will be equipped with open and closed limit switches.
+Switch housings will conform to class 1, division 2 per NFPA 70.
+4.2.1.2 Manually Operated Valves
+The manual actuators will be capable of opening and closing the valve under full-system flow
+and pressure with minimal force applied by operator.
+4.2.1.3 Check Valves
+Check valves will be either the spring-loaded poppet disc or the horizontal swing-check type as
+needed to meet the given differential pressure requirements.
+4.2.2 Expansion Joints
+a. Expansion joints shall be designed, manufactured and installed in accordance with
+either ASME B31.3, appendix X, or Standards of the Expansion Joint Manufacturers
+Association (EJMA), as applicable.
+b. Bellows shall be single-ply construction using either 304L or 316L stainless steel
+conforming to ASTM A240.
+c. Axial expansion joints will include flow liners whenever possible.  A means of
+compressing the expansion joint must be included for installation, removal and
+maintenance.
+d. All expansion joints will be of single-ply construction with a minimum thickness of
+0.56 mm (0.022 in).
+e. After expansion joint installation and welding, heat-affected areas will be passivated in
+accordance with ASTM A967.
+4.2.3 Flexible Hoses
+a. All convoluted portions of flexible hoses will be covered with braided wire
+reinforcement constructed from 316L stainless steel in accordance with ASTM A580.
+b. Welded seams on bellows shall be 100% radiograph inspected, or by alternate
+volumetric inspection approved by NASA M&P, prior to the forming process.
+Acceptance criteria shall meet the requirements of ASME B31.3 for severe cyclic
+conditions.
+4.2.3.1 Single Wall
+Single wall flexible hoses shall be single-ply construction 304L or 316L stainless steel
+conforming to ASTM A240.

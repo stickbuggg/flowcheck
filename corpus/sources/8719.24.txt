@@ -1,0 +1,333 @@
+SOURCE Annex to NASA-STD-8719.24B
+URL https://standards.nasa.gov/sites/default/files/standards/NASA/B/NASA-STD-871924B-Annex.pdf
+
+Annex to NASA-STD-8719.24B                                                     Payload Project Name                                                                             Rev: Basic
+I – Information/Title N/A – Not Applicable C – Compliant T – Tailored NC – Noncompliant
+Page 105 of 455
+VOLUME 3:  PAYLOADS AND GROUND SYSTEMS REQUIREMENTS STATUS TAILORED TEXT RATIONALE/ COMMENTS
+11.2.2.8.  Ground Support Pressure System Regulators I
+11.2.2.8.1.  Regulators shall be sized to accurately control the pressure to be used in the system. Select Status
+11.2.2.8.2.  Manually operated regulators shall be selected so that over torqueing the regulator cannot damage soft seats to the
+extent that seat failure occurs. Select Status
+11.2.2.8.3.  Regulators shall be designed so that a functional failure cannot create a hazard to personnel. Select Status
+11.2.2.8.4.  Dome loaded pressure regulators shall be designed to withstand a differential pressure across the diaphragm and/or
+piston equal to the maximum rated inlet pressure without damage.  A means of venting the dome loading circuit shall be
+provided.
+11.2.2.8.5.  Pressure regulator actuators shall be capable of shutting off the fluid when the system is at the maximum possible
+flow and pressure. Select Status
+11.2.2.8.6.  A regulator shall not be used as a safety critical component or be required to function to prevent a failure that
+might injure personnel. Select Status
+11.2.2.8.7.  For each stage of regulation, the ratio of upstream-to-downstream pressure shall not exceed 10:1 for optimum
+control. Select Status
+11.2.2.8.8.  Regulators shall be selected so their working pressure falls within the center 50 percent of the total pressure range
+if it is susceptible to inaccuracies or creep at either end of the pressure range. Select Status
+11.2.2.8.9.  Regulator designs using uncontained seats shall not be used. Select Status
+11.2.2.8.10.  The use of a sheathed flexible actuator such as push-pull wires and torque wires for regulator control is prohibited. Select Status
+11.2.2.8.11.  Remote readout pressure transducers are required to monitor hazardous operations from a remote location. Select Status
+11.2.2.9.  Ground Support Pressure System Valves I
+11.2.2.9.1.  Both manual and automatic valve actuators shall be operable under maximum design flow and pressure for
+complete opening and closing the respective valve. Select Status
+11.2.2.9.2.  Remotely operated valves shall be designed to be fail-safe if pneumatic or electric control power is lost. Select Status
+11.2.2.9.3.  Designs using uncontained seats shall not be used. Select Status
+11.2.2.9.4.  Use of metal-to-metal seats without prior PSWG, Range Safety, and Center Pressure Systems Manager
+concurrence is prohibited. Select Status
+Annex to NASA-STD-8719.24B                                                     Payload Project Name                                                                             Rev: Basic
+I – Information/Title N/A – Not Applicable C – Compliant T – Tailored NC – Noncompliant
+Page 106 of 455
+VOLUME 3:  PAYLOADS AND GROUND SYSTEMS REQUIREMENTS STATUS TAILORED TEXT RATIONALE/ COMMENTS
+Metal-to-metal seats are not suited for frequent mate/demate activities, as the seats are subject to scratching and
+damage when demated, which leads to increased leakage. They are suitable for permanent or rarely demated
+connections.
+I
+11.2.2.9.5.  Inlet and outlet isolation valves (shutoff valves) and appropriate intermediate vent valves shall be provided for
+shutdown and maintenance. Select Status
+11.2.2.9.6.  Valve stem travel shall be limited by a positive stop at each extreme position. Select Status
+11.2.2.9.7.  The application or removal of force to the stem positioning device shall not cause disassembly of the pressure
+containing structure of the valve. Select Status
+11.2.2.9.8.  Manually operated valves shall be designed so that over torqueing the valve stem cannot damage soft seats to the
+extent that seat failure occurs. Select Status
+11.2.2.9.9.  Inlet and outlet isolation valves shall be capable of isolating the maximum allowable working pressure in both
+directions without seat failure. Select Status
+11.2.2.9.10.  Fast opening valves that can produce high velocity kinetic effects or heating effects due to rapid pressurization
+shall not be used. Select Status
+11.2.2.9.11.  Systems shall have shutoff valves located as close to the supply vessel as practical and be readily accessible. Select Status
+11.2.2.9.12.  Remotely controlled valves shall provide for remote monitoring of open and closed positions. Select Status
+11.2.2.9.13.  Local or remote stem position indicators shall sense the position of the stem directly, not the position of the
+actuating device. Select Status
+11.2.2.9.14.  For remotely controlled valves, positive indication of actual valve position shall be displayed at the control
+station.  Indication of valve stem position or flow measurement is an acceptable indication.  Indication of a remote command
+being initiated is not a positive indication of valve position.
+11.2.2.9.15.  Valves used in flared tubing system applications shall be designed for panel or other rigid mounting. Select Status
+11.2.2.9.16.  All pressure system valves that are required to be in a closed or open position during system operation shall be
+protected against inadvertent actuation by physical means. Select Status
+Examples of physical means to protect against inadvertent actuation are mechanical stops, lock wires, or access
+control. I
+11.2.2.9.17.  Valves that are not intended to be reversible shall be designed or marked so that they cannot be connected in a
+reverse mode. Select Status
+11.2.2.9.17.1.  Check valves shall be provided where back flow of fluids would create a hazard. Select Status
+Annex to NASA-STD-8719.24B                                                     Payload Project Name                                                                             Rev: Basic
+I – Information/Title N/A – Not Applicable C – Compliant T – Tailored NC – Noncompliant
+Page 107 of 455
+VOLUME 3:  PAYLOADS AND GROUND SYSTEMS REQUIREMENTS STATUS TAILORED TEXT RATIONALE/ COMMENTS
+11.2.2.9.17.2.  Check valves shall be the spring-loaded type with soft seats. Select Status
+11.2.2.9.18.  The use of sheathed flexible actuators, such as push/pull wires and cables, for valve control is prohibited. Select Status
+11.2.2.9.19.  All electrical control circuits for remote activation shall be shielded or otherwise protected from hazardous stray
+energy. Select Status
+11.2.2.9.20.  Balanced manual valves that use external balancing ports or vents open to the atmosphere shall not be used. Select Status
+11.2.2.9.21.  Remotely operated flow control valves shall be operated pneumatically, electrically, or hydraulically and shall
+be capable of fail-safe operation to either the open or closed position.  Determination of fail-safe mode (the open or closed
+position) shall depend on the system characteristics.
+11.2.2.10.  Ground Support Pressure System Vents, Drains, Low Points, Bleeds, Test Ports, and Sampling Ports.  All
+pressure and propellant systems shall have a low-point drain capability unless prohibited by the DOT, as well as a high-point
+bleed capability with easy accessibility.
+11.2.2.10.1.  Pressure and propellant systems shall be designed so that commodities cannot be trapped in any part of the system
+without vent capability.
+Exception:  Loosening of fittings to vent trapped pressure is allowed when the fluid under pressure is non-
+hazardous and only for the purpose of calibrating or replacing pressure gauges or transducers that are provided
+with an upstream isolation valve where the total trapped volume does not exceed 1.5 cubic inches.
+11.2.2.10.2.  Vent system outlets shall be in a location normally inaccessible to personnel and shall be conspicuously identified. Select Status
+11.2.2.10.3.  Vent outlets shall be protected against rain intrusion and entry of birds, insects, and animals. Select Status
+11.2.2.10.4.  Oxidizer and fuel vent outlets to the atmosphere shall be separated sufficiently to prevent mixing of vented
+fluids/gases.
+11.2.2.10.5.  All vent outlets shall be designed to preclude accumulation of vented fluid in dangerous concentrations in areas
+frequented by unprotected personnel or motor vehicles.
+11.2.2.10.6.  Vent line supports shall be designed to withstand reaction loads due to the actuation of safety relief devices in
+accordance with ASME B31.3, paragraph 322.6.2.
+11.2.2.10.7.  Each line venting into a multiple-use vent system shall be protected against back pressurization by a check valve
+if the upstream system cannot withstand the back pressure or where contamination of the upstream system cannot be tolerated.
+11.2.2.10.8.  Incompatible fluids shall not be discharged into the same vent or drain system. Select Status
+11.2.2.10.9.  Fuel and oxidizer vent systems shall be equipped with a means of purging the system with an inert gas to prevent
+explosive mixtures.
+Annex to NASA-STD-8719.24B                                                     Payload Project Name                                                                             Rev: Basic
+I – Information/Title N/A – Not Applicable C – Compliant T – Tailored NC – Noncompliant
+Page 108 of 455
+VOLUME 3:  PAYLOADS AND GROUND SYSTEMS REQUIREMENTS STATUS TAILORED TEXT RATIONALE/ COMMENTS
+11.2.2.10.10.  Vent systems shall be sized to provide minimum back pressures consistent with required venting flow rates.  In
+no case shall back pressures interfere with proper operation of relief devices.   The calculated capacity of any pressure relief
+system may be determined by analyzing the total system resistance to flow. This analysis shall take into consideration the flow
+resistance of the piping and piping components including the exit nozzle on the vessels, elbows, tees, reducers, and valves.
+The calculation shall be made using accepted engineering practices for determining fluid flow through piping systems. This
+calculated relieving capacity shall be multiplied by a factor of 0.90 or less to allow for uncertainties inherent in this method.
+The aggregate capacity of the open flow paths, or vents, shall be sufficient to prevent overpressure in excess of those specified
+in ASME BPVC Division 1, UG-125(c). When the MAWP is 15 psi (105 kPa) or less, in no case shall the pressure be allowed
+to rise more than 21% above the MAWP.
+11.2.2.10.11.  Personnel and critical equipment shall be protected from potential venting hazards. Select Status
+11.2.2.10.12.  Bleed ports shall be located so that they can be operated with minimal removal of other components and permit
+the attachment of a hose to direct the bleed-off material into a container, away from the positions of the operators.
+11.2.2.10.13.  Test points shall be provided on pressure systems so that disassembly for test is not required. Select Status
+11.2.2.10.14.  Test points shall be easily accessible for attachment of ground test equipment. Select Status
+11.2.2.10.15.  A sampling port shall be provided upstream and downstream of each regulator in any pneumatic branch line
+that interfaces with a hypergolic propellant system to permit periodic sampling and analysis of the medium for contamination.
+11.2.2.10.16.  Sample ports shall be provided at cryogenic system low points. Select Status
+11.2.2.10.17.  A single pressure gauge shall be provided at some point downstream either in the pneumatic system or the
+propellant system to indicate the pressure in the propellant system.
+11.2.2.10.18.  Gauge calibration ports shall be designed to limit potential impingement of contaminated gas on personnel. Select Status
+11.2.2.10.20.  Normal discharge of the protective purge gas from a hazard proofed-enclosure outlet shall be to an unclassified
+location, or to a Division 2 or Zone 2 location if the equipment does not create ignition capable particles during normal
+operation.
+11.2.2.11.  Ground Support Pressure System Indicating Devices  Select Status
+11.2.2.11.1.  All pressure gauges shall conform to the requirements of ASME B40.1, Gauges, Pressure Indicating Dial Type.
+Exception:  Pressure gauges that are part of a cylinder regulator assembly such as those used with cutting,
+welding, or other industrial equipment are exempt from these requirements as are gauges associated with
+pneumatic controllers, positioners, and other standard process control equipment.
+11.2.2.11.2.  A pressure indicating device shall be connected downstream of each pressure regulator, on each storage system,
+and on any section of the system where pressure can be trapped. Select Status
+11.2.2.11.3.  Gauges shall be sized to accurately display the pressure to be used in the system. Select Status
+Annex to NASA-STD-8719.24B                                                     Payload Project Name                                                                             Rev: Basic
+I – Information/Title N/A – Not Applicable C – Compliant T – Tailored NC – Noncompliant
+Page 112 of 455
+VOLUME 3:  PAYLOADS AND GROUND SYSTEMS REQUIREMENTS STATUS TAILORED TEXT RATIONALE/ COMMENTS
+11.2.2.12.9.  Flexible hose between two components may have excessive motion restrained where necessary but shall never
+be rigidly supported by a tight rigid clamp around the flexible hose. Select Status
+11.2.2.12.10.  Flexible hoses shall not be exposed to temperatures that exceed the rated temperature of the hose. Select Status
+11.2.2.12.11.  Flexible hoses that are permitted to pass close to a heat source shall be protected with a fireproof boot metal
+baffle. Select Status
+11.2.2.12.12.  Designs using convoluted, unlined bellows, or flexible metal hoses shall be analyzed to verify premature failure
+caused by flow-induced vibration is precluded. Select Status
+11.2.2.12.13.  Acoustic coupling that can intensify the stresses caused by flow-induced vibration shall be avoided by ensuring
+that normal fluid flow requirements do not exceed a velocity of Mach 0.2. Select Status
+A guidance document for performing the flow-induced vibration analysis is MSFC-SPEC-3746, Flow-Induced
+Vibration Assessment Requirements for Metal Bellows and Flex hoses. I
+11.2.2.12.14.  The bend radius of flexible hoses shall be designed to be no less than the safe minimum bend radius
+recommended in authoritative specifications for the particular hose and in no case less than five times the outside diameter of
+the hose.
+11.2.2.12.15.  A means of plugging or capping flexible hoses shall be provided when the hose is not in use. Select Status
+11.2.2.12.16.  Ground Support Cryogenic System Flexible Hoses: Select Status
+11.2.2.12.16.1.  Flexible hoses shall be used only when required to isolate vibration and piping movement and for hookup of
+portable and mobile equipment. Select Status
+11.2.2.12.16.2.  Flexible hoses shall be of the single-wall, double-wall, or double-wall vacuum-jacketed type. Select Status
+11.2.2.12.16.3.  All convoluted portions of flexible hoses shall be covered with stainless steel wire braid. Select Status
+11.2.2.12.17  Flexible hoses whose rupture would cause unacceptable hazard to personnel or risk to mission shall be retested
+at the flexible hose MAWP no less frequently than every 5 years.  A flexible hose that is permanently installed by welding or
+brazing does not require retesting IAW NASA STD-8719.17 section 4.10.4
+11.2.2.12.18   A flexible hose exhibiting major defects as classified in SAE ARP 1658B, shall be removed from service IAW
+NASA STD-8719.17 section 4.10.4.7 Select Status
+11.2.2.13.  Ground Support Pressure System Relief Devices I
+11.2.2.13.1.  All fixed pressure vessels shall be protected against overpressure by means of at least one conventional safety
+relief valve or pilot-operated pressure relief valve in accordance with ASME Boiler and Pressure Vessel Code, Section VIII,
+Division 1.  Rupture disks alone shall not be used to protect against overpressure.
+Annex to NASA-STD-8719.24B                                                     Payload Project Name                                                                             Rev: Basic
+I – Information/Title N/A – Not Applicable C – Compliant T – Tailored NC – Noncompliant
+Page 113 of 455
+VOLUME 3:  PAYLOADS AND GROUND SYSTEMS REQUIREMENTS STATUS TAILORED TEXT RATIONALE/ COMMENTS
+11.2.2.13.2.  A rupture disc may be installed between the pressure relief valve and the vessel provided that the limitations  of
+ASME Boiler and Pressure Vessel Code, Section VIII, Division 1, Paragraphs UG-127(a)(3)(b) and UG 127(a)(3)(c) are met. Select Status
+11.2.2.13.3.  Particular care shall be taken to monitor and/or vent the space between the rupture disc and the relief valve as
+required.  The space between a rupture disc and a relief valve shall be designed to allow annual testing for leakage and/or
+contamination.
+11.2.2.13.4.  All rupture discs installed in hazardous fluid systems shall be replaced every two years. Select Status
+A non-fragmenting rupture disc should be used  when a rupture disc is used between a pressure vessel and a relief
+valve to prevent contamination or damage to the relief valve. I
+11.2.2.13.5.  Installation of the pressure relief devices shall be in accordance with ASME Boiler and Pressure Vessel Code,
+Section VIII, Division 1. Select Status
+1.2.2.13.6.  The flow capacity for all relief devices shall be certified in accordance with ASME Boiler and Pressure Vessel
+Code, Section VIII, Division 1, Paragraphs UG-130 through UG-134. Select Status
+11.2.2.13.7.  The total required relieving capacity of pressure relief devices shall be determined in accordance with ASME
+BPVC, Section VIII, Division 1, API 520, API 521, and/or CGA (S-1.1, S-1.2, S-1.3, 341, E-4 etc.) requirements as applicable
+for all relevant failure scenarios.  The required relieving capacity shall be provided by a single valve where possible.
+11.2.2.13.8.  Pressure relief devices shall be set to operate at a pressure not to exceed the MAWP of the vessel or the design
+pressure of a system.  See ASME Boiler and Pressure Vessel Code, Section VIII, Division 1, Paragraph UG-134.   If multiple
+relief devices are required see UG-134 for the requirements.
+11.2.2.13.9.  The relieving capacity of the safety relief valve shall be equal to or greater than the maximum calculated required
+flow capacity to prevent PVS overpressure 10% above MAWP (or piping system design pressure) for normal operating
+contingency failure scenarios (i.e. full open failure of upstream pressure reducing devices, heat exchanger/vessel block outlets,
+cooling water failure, overfilling, loss of automated controls, power failure, etc...), and no more than 21% above MAWP for
+fire scenarios.  See ASME BPVC Div. 1, UG-125 and API 520. If multiple relief devices are required see UG-125 for the
+requirements.
+11.2.2.13.10.  Pressure relief valves shall be set to operate at a pressure not to exceed 110 percent of the system MOP or that
+allowed by ASME B31.3, whichever is less. Select Status
+11.2.2.13.11.  Negative pressure protection shall be provided for vessels not designed to withstand pressures below one
+atmosphere if the pressure vessel feed system or operational use renders it susceptible to negative gauge pressure. Select Status
+Negative pressure protection may be accomplished by the use of check valves or negative pressure relief devices. I
+Annex to NASA-STD-8719.24B                                                     Payload Project Name                                                                             Rev: Basic
+I – Information/Title N/A – Not Applicable C – Compliant T – Tailored NC – Noncompliant
+Page 114 of 455
+VOLUME 3:  PAYLOADS AND GROUND SYSTEMS REQUIREMENTS STATUS TAILORED TEXT RATIONALE/ COMMENTS
+11.2.2.13.12.  Pressure vessel relief devices shall be located so that other components cannot render them inoperative except
+as specified in ASME Boiler and Pressure Vessel Code, Section VIII, Division 1, Paragraphs UG-135(d)(1), UG-135(d)(2),
+and Appendix M, Installation and Operations, Paragraphs M-5, and M-6.  When a full-area stop valve is allowed in accordance
+with ASME Boiler and Pressure Vessel Code, the valve type shall have provisions for being locked in the open or closed
+position.
+Safety wiring is an acceptable means of locking shutoff valves in the open or closed position. I
+11.2.2.13.13.  The shutoff valve associated with the relief device shall have permanent marking clearly identifying its position
+(OPEN or CLOSED).  Select Status
+The body and other pressure containing parts for pressure relief devices should be 300-series stainless steel.
+Exception: DOT cylinders or trailer relief devices may contain parts of brass or bronze. I
+11.2.2.13.14.  A pressure relief valve shall be installed downstream of the last GSE regulator before flight hardware interface
+and before entering a container and/or black box purge system. Select Status
+11.2.2.13.15.  All relief valves and piping shall be structurally restrained to eliminate any thrust effects from transferring
+moment forces to the vessel nozzles or lines. Select Status
+11.2.2.13.16.  The effects of the discharge from relief devices shall be assessed and analyzed to ensure that operation of the
+device cannot be hazardous to personnel or equipment.  Items to be analyzed are thrust loads, noise, impingement of high
+velocity gas or entrained particles, toxicity, oxygen enrichment, flammability, and oxygen deprivation.
+11.2.2.13.17.  All relief devices shall be vented separately unless the following can be positively demonstrated: Select Status
+11.2.2.13.17.1.  The creation of a hazardous mixture of gases in the vent system and the migration of hazardous gases into an
+unplanned environment is impossible. Select Status
+11.2.2.13.17.2.  The capacity of the vent system is adequate to prevent a pressure rise more than 20 percent above MOP or
+exceed 10 percent of the set pressure of the valve in accordance with ASME Boiler and Pressure Vessel Code, Section VIII,
+Division 1, Appendix M, Paragraph M-8.  The analysis shall assume that all relief valves connected to the vent system are
+open and flowing full capacity.
+11.2.2.13.17.3.  Relief devices vented to a common header shall be pressure balanced bellows type or appropriate pilot
+operated type relief valves for which set pressure is unaffected by the vent header superimposed back pressure.  Conventional
+relief valves shall only be used if an analysis of failure scenarios confirm that multiple devices are not needed for any failure
+scenario.
+Annex to NASA-STD-8719.24B                                                     Payload Project Name                                                                             Rev: Basic
+I – Information/Title N/A – Not Applicable C – Compliant T – Tailored NC – Noncompliant
+Page 115 of 455
+VOLUME 3:  PAYLOADS AND GROUND SYSTEMS REQUIREMENTS STATUS TAILORED TEXT RATIONALE/ COMMENTS
+11.2.2.13.18.  Both the inlet and discharge sides of a relief valve shall be hydrostatically or pneumatically tested.  When the
+discharge side has a lower pressure rating than the inlet side, they are to be hydrostatically or pneumatically tested
+independently.  Prior approval of the plan for pneumatic testing shall be obtained from the PSWG, Range Safety, and Center
+Pressure Systems Manager.
+11.2.2.13.19.  Pressure relief valves shall be tested for proper setting before installation and annually thereafter. Select Status
+11.2.2.13.20.  Pressure relief devices shall be marked in accordance with ASME Boiler and Pressure Vessel Code, Section
+VIII, Division 1, Paragraphs UG-129, UG-130, UG-131, and UG-132 as applicable. Select Status
+11.2.2.13.21.  A pressure relief valve shall be installed as close as is practical downstream of each pressure reducing device
+(regulator, orifice) or downstream of any source of pressure such as compressors, gas rechargers, and tube bank trailer
+whenever any portion of the downstream system cannot withstand the full upstream pressure.  The criteria for “withstand” is
+that the upstream pressure shall not exceed the MAWP of any pressure vessel or component downstream of the regulator or
+pressure source.
+11.2.2.13.22.  A three-way valve with dual relief valve is required where continuous operation of the system is needed during
+relief valve calibration. Select Status
+11.2.2.13.23.  Pressure system relief devices shall have no intervening stop valves between piping being protected and the
+relief devices or between the relief device and the point of discharge except as allowed by ASME B31.3, Paragraph 322.6.1.
+When a full-area stop valve is allowed in accordance with the ASME code, the valve shall have provisions for being locked
+in the open or closed position.  The valve shall have permanent marking clearly identifying its position (OPEN or CLOSED).
+11.2.2.13.24.  Pressure relief valve set point testing shall be performed in accordance with NASA-STD-8719.17 and NBIC
+NB-23.  Set point testing shall only be performed by organizations that possess current National Board Certificate of
+Authorization for the repair of pressure relief valves (VR Stamp) or Test Only Certificate (T/O Stamp).
+Mandatory
+Safety wiring is an acceptable means of locking shutoff valves in the open or closed position. I
+11.2.2.14.  Ground Support Pressure System Supports, Anchors, Clamps, and Other Restraints  I
+11.2.2.14.1.  All piping supports, anchors, hangers, and other restraints shall conform to the requirements of ASME B31.3,
+Paragraph 321. Select Status
+11.2.2.14.2.  Line Restraints. I
+11.2.2.14.2.1.  Where line restraint is required, anchors, guides, pivots, or restraints shall be fabricated or purchased and
+assembled in such a form as to secure the desired points of piping in relatively fixed positions. Select Status
+11.2.2.14.2.2.  Line restraints shall permit the line to expand and contract freely in opposite directions away from the anchored
+or guided point. Select Status
+11.2.2.14.2.3.  Line restraints shall be designed to withstand the thrust, torsional forces, and load conditions of operation. Select Status
+
+Annex to NASA-STD-8719.24B                                                     Payload Project Name                                                                             Rev: Basic
+I – Information/Title N/A – Not Applicable C – Compliant T – Tailored NC – Noncompliant
+Page 202 of 455
+VOLUME 3:  PAYLOADS AND GROUND SYSTEMS REQUIREMENTS STATUS TAILORED TEXT RATIONALE/ COMMENTS
+12.9.4.5.  Manually operated valves shall be designed so that over torqueing the valve stem cannot damage seats to the extent
+that seat failure occurs. Select Status
+12.9.4.6.  Valve stem travel on manual valves shall be limited by a positive stop at each extreme position. Select Status
+12.9.4.7.  The application or removal of force to the stem positioning device shall not cause disassembly of the pressure
+containing structure of the valve. Select Status
+12.9.4.8.  Manual or remote valve actuators shall be operable under maximum design flow and pressure. Select Status
+12.9.4.9.  Valves that are not intended to be reversible shall be designed or marked so that they cannot be connected in a
+reverse mode. Select Status
+12.9.4.10.  Stem position local or remote indicators shall sense the position of the stem directly, not the position of the actuating
+device. Select Status
+12.9.4.11.  All electromechanical actuator electrical wiring shall be sealed to prevent fluid ignition. Select Status
+12.9.5.  Flight Hardware Cryogenic System Pressure Indicating Devices  I
+12.9.5.1.  A pressure indicating device shall be located on any cryogenic vessel and/or tank and on any section of the system
+where cryogenic liquid can be trapped. Select Status
+12.9.5.2.  These pressure indicating devices shall be designed to be remotely monitored during prelaunch operations. Select Status
+12.9.6.  Flight Hardware Cryogenic System Flexible Hoses.  Flexible hose requirements are specified in 12.1.10.4 in
+addition to the following: Select Status
+12.9.6.1.  Flexible hoses used in cryogenic system shall be of the single-wall, double-wall, or double-wall, vacuum-jacketed
+type. Select Status
+12.9.6.2.  All convoluted portions of flexible hoses shall be covered with stainless steel wire band. Select Status
+12.9.7.  Flight Hardware Cryogenic System Pressure Relief Devices  I
+12.9.7.1.  All cryogenic vessels and tanks shall be protected against overpressure by means of at least one pressure relief valve. Select Status
+12.9.7.2.  Minimum design requirements are as follows: Select Status
+12.9.7.2.1.  The pressure relief device shall be installed as close as practical to the cryogenic vessel or tank. Select Status
+12.9.7.2.2.  Pressure relief valves shall be set to operate at pressures determined on a case-by-case basis by the payload project. Select Status
+12.9.7.2.3.  The relieving capacity of the relief valve shall be determined on a case-by-case basis by the payload project.  Select Status
+12.9.7.3.  All pressure relief devices shall be vented separately unless the following can be positively demonstrated: Select Status
+Annex to NASA-STD-8719.24B                                                     Payload Project Name                                                                             Rev: Basic
+I – Information/Title N/A – Not Applicable C – Compliant T – Tailored NC – Noncompliant
+Page 203 of 455
+VOLUME 3:  PAYLOADS AND GROUND SYSTEMS REQUIREMENTS STATUS TAILORED TEXT RATIONALE/ COMMENTS
+12.9.7.3.1.  The creation of a hazardous mixture of gases in the vent system and the migration of hazardous substances into an
+unplanned environment is impossible. Select Status
+12.9.7.3.2.  The capacity of the vent system is adequate to prevent a pressure rise more than 20 percent above MOP when all
+attached pressure relief devices are fully opened, and the system is at full pressure and volume generating capacity. Select Status
+12.9.7.4.  All relief devices and associated piping shall be structurally restrained to eliminate any deleterious thrust effects on
+cryogenic system vessels or piping. Select Status
+12.9.7.5.  The effects of the discharge from relief devices shall be assessed and analyzed to ensure that operation of the device
+shall not be hazardous to personnel or equipment. Select Status
+Items to be analyzed are thrust loads, impingement of high velocity gas or entrained particles, toxicity, oxygen
+enrichment, and flammability. I
+12.9.7.6.  No obstructions shall be placed downstream of the relief valves. Select Status
+12.9.7.7.  Relief valves shall be located so that other components cannot render them inoperative. Select Status
+12.9.8.  Flight Hardware Cryogenic System Vents  I
+12.9.8.1.  GH2 shall be vented to atmosphere through a burner system. Select Status
+12.9.8.2.  Cryogenic systems shall be designed so that fluids cannot be trapped in any part of the system without drain or vent
+(relief valve or vent valve) capability. Select Status
+12.9.8.3.  Each line venting into a multiple-use vent system shall be protected against back pressurization by a check valve if
+the upstream system cannot withstand the back pressure or where contamination of the upstream system cannot be tolerated. Select Status
+12.9.8.4.  Vents shall be placed in a location normally inaccessible to personnel and at a height or location where venting is
+not normally deposited into habitable spaces. Select Status
+12.9.8.5.  Each vent shall be conspicuously identified using appropriate warning signs, labels, and markings. Select Status
+12.9.8.6.  Vent outlets shall be located far enough away from incompatible propellant systems and incompatible materials to
+ensure no contact is made during vent operations. Select Status
+12.9.8.7.  Incompatible fluids shall not be discharged into the same vent or drain system. Select Status
+12.9.8.8.  Fuel vent systems shall be equipped with a means of purging the system with an inert gas to prevent explosive
+mixtures. Select Status
+12.9.8.9.  Vent outlets shall be protected against rain intrusion and entry of birds, insects, and animals. Select Status
+12.9.8.10.  Special attention shall be given to the design of vent line supports at vent outlets due to potential thrust loads. Select Status

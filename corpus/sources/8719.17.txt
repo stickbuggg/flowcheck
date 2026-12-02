@@ -1,0 +1,258 @@
+SOURCE NASA-STD-8719.17D
+URL https://standards.nasa.gov/sites/default/files/standards/NASA/D/NASA-STD-871917D_1.pdf
+
+NASA-STD-8719.17D – 2023-04-26
+43
+Exposure Fraction:
+Exposure hours per year/total hours pressurized per year: 0 hours/8736 hours = 0
+Likelihood of Consequence to Personnel (ignores risk to equipment/facility):
+Equipment Failure Probability x Exposure Fraction:  1x10-3 * 0 = 0
+Probability Level: E, “Improbable”
+4.9.3.6 For PVS whose design life is limited by fatigue or brittle fracture failure mode,
+and whose life has been extended through the application of NDE, in order to consider the
+potential for NDE to miss existing crack-like flaws, the probability of failure shall be increased
+by a minimum of one level from Table 4 (i.e., an original level E (106) becomes a level D (10-3
+to 10-6). (Successive life extensions need not result in repeated increases in assumed failure
+probability.)
+4.9.3.7 Severity class assessment shall include consideration of the worst credible
+consequence due to risk for all failure modes.
+4.9.3.8 Where Table 4 requires that a specific failure assessment be performed, that
+assessment shall consider the particular facts and condition of the PVS in question and be
+based on either: (1) analysis consistent with the principles of risk management found in NPR
+8000.4, Agency Risk Management Procedural Requirements, or (2) informed and conservative
+engineering judgment that is approved and documented by the PSM.
+4.9.3.9 Failure probabilities of PVS not included in Table 4 (e.g., plastic pipe systems)
+shall be specified by the PSM based on one of the following: (1) qualitative or quantitative data
+relevant to the PVS in question, (2) analyses performed consistent with the principles of risk
+management found in NPR 8000.4, Risk Management Procedural Requirements, or (3)
+informed and conservative engineering judgment that is documented.
+4.9.4 Waivers.
+4.9.4.1 The rationale and acceptance of waivers must be objectively reviewed, evaluated,
+and documented.
+Note: NASA does not have approval authority for waivers to Federal, state, or
+local regulations (e.g., OSHA, Cal OSHA), nor to consensus standards that are
+required by Federal regulations (e.g., ANSI, American Conference of
+Governmental Industrial Hygienists (ACGIH)) that apply to NASA. Any waiver
+of a Federal, state, or local regulation must be reviewed by NASA Headquarters
+Office of Safety and Mission Assurance prior to submittal by the Designated
+Agency Safety and Health Official to the appropriate Federal/state/local agency
+for approval.
+4.9.4.2  A waiver shall be used to address case-by-case variations from requirements of
+this standard.
+NASA-STD-8719.17D – 2023-04-26
+44
+4.9.4.3 Waivers shall be prepared in accordance with NPR 8715.1 and this standard.
+4.9.4.4 Waivers shall be reviewed and approved in accordance with Table 5, Waiver
+Approval Process.
+Table 5. Waiver Approval Process
+ RAC 1 & 2 RAC 3+
+Headquarters notification X X
+Center Director Approval/Risk
+Acceptance X
+Safety and Mission Assurance
+Director Approval X X
+PSM Risk Assessment
+Concurrence/Non-concurrence X X
+Program Manager/Owner Program
+Risk Acceptance X X
+4.10 Requirements for Specific Components
+4.10.1 Pressure Relief Devices (PRDs).
+4.10.1.1 The location, design, operating parameters, last test date, and due date for re-
+closable PRDs on each in-service PVS shall be documented in the PVS configuration
+management system.
+Note: Redundant PRDs used only for operational pressure control below the
+MAWP of the PVS are not subject to this requirement, provided the system is
+otherwise protected in accordance with the requirements of the applicable VCS.
+4.10.1.2 Non-reclosable PRDs shall meet the requirements in 4.10.1.1 of this standard with
+the exception of test date and due date.
+4.10.1.3 Overpressure protection for PVS shall be in accordance with the applicable VCS.
+4.10.1.4 Overpressure protection devices for PVS rated less than 15 psig shall have
+adequate relief capacity and set pressure tolerance.
+4.10.1.5 The accuracy of the pressure set point of PRVs shall be periodically retested or
+replaced at the following retest intervals, consistent with the guidance of NBBI NB-23, Part 4:
+Note: PRD requirements for low pressure dewars and hydraulic systems are
+addressed separately in 4.10.1.13 and 4.10.9 of this standard respectively.
+Note: The acceptable shelf life for relief valves is provided in NBBI NB-23, Part 4,
+Supplement 3, Section S3.4.
+NASA-STD-8719.17D – 2023-04-26
+45
+4.10.1.5.1 Steam systems – annually.
+4.10.1.5.2 Gas systems above 200 psi MAWP – 3 years.
+4.10.1.5.3 PRVs in combination with rupture disks – 5 years.
+4.10.1.5.4 Category M, corrosive, flammable, or toxic fluid systems – 2 years.
+4.10.1.5.5 Propane or refrigerant – 5 years.
+4.10.1.5.6 All others – in accordance with Center procedures, but no more than 5 years.
+4.10.1.6 Rupture disks need not be replaced periodically provided their vent spaces are
+inspected and confirmed unrestricted (e.g., free of debris) at the intervals listed above for
+PRVs.
+Note: Because the normal failure of a rupture disc is to fail below rated burst
+pressure, if it has been determined that such a failure will not result in an
+increased risk, manufacturer’s recommended replacement periods may be
+increased.
+4.10.1.7 As objective evidence is collected on the operation of a specific PRV in a specific
+service, the PRV periodic retest may be extended as approved by the PSM, but to a total of no
+more than five years, or reduced.
+4.10.1.8 Adjustments and repairs to code-stamped PRVs shall comply with the applicable
+VCS.
+4.10.1.9 Adjustments and repairs to non-Code PRVs shall comply with the applicable VCS
+to the extent possible.
+4.10.1.10 Pressure regulators or back pressure regulators shall not be used to provide
+overpressure protection to a PVS.
+4.10.1.11 Pressure safety relief valves shall be used in accordance with the applicable
+ASME code of construction.
+4.10.1.12 PVS with an MAWP of less than 15 psig including vacuum systems charged from
+internal or external gas sources shall have appropriate PRD protection. Code stamped PRDs
+are generally not available with ratings less than 15 psig. Therefore, these low-pressure PVS
+may be protected with non-Code/nonconventional PRDs such as check valves with known
+cracking pressures or lift disks whose relieving pressure depends solely on the weight of the
+disk. Such nonconventional PRDs are subject to all other applicable requirements of this
+paragraph, including periodic retesting.
+4.10.1.13 PRDs on liquid withdrawal devices (LWD) installed on low pressure (less than 15
+psig) COTS, portable non-DOT cryogenic dewars shall be:
+NASA-STD-8719.17D – 2023-04-26
+46
+4.10.1.13.1 Included in the PVS certification process specified in 4.3.3.1 of this
+standard,
+4.10.1.13.2 Inspected frequently by the user to ensure that there is no ice buildup,
+4.10.1.13.3 Checked for functionality and set pressure at intervals of no greater than five
+years (for more frequent testing, in place functionality test without removal from the LWD
+by manually lifting the deflector cap (using appropriate personal protective equipment is
+acceptable, or the PRD may be removed for bench testing or replacement),
+4.10.1.13.4 Installed, or reinstalled, following the manufacturer’s instructions so as not
+to over-tighten the threaded connection to the LWD (such over-tightening has been shown in
+some cases to bind internal parts and render the PRD inoperative),
+4.10.1.13.5 Tested for functionality and set point opening pressure after installation or
+reinstallation.
+4.10.2 Safety-Related Switches and Pressure-Indicating Devices.
+4.10.2.1 When pressure-indicating devices or pressure or temperature switches exist on a
+pressure system to provide safety and hazard information to personnel, critical operational
+information to operators or control systems, or to document compliance with Code test
+pressures, they shall be considered safety-related devices and meet the requirements listed
+below.
+4.10.2.1.1 The location and last test date of all safety-related pressure-indicating
+devices and pressure or temperature switches shall be documented in the PVS configuration
+management system.
+4.10.2.1.2 Safety-related pressure-indicating devices shall meet an appropriate VCS,
+such as ASME B40.100, UL 404, or MIL-G-18997.
+4.10.2.1.3 The accuracy of all safety-related pressure indicators shall be periodically
+verified by means of a Center-approved procedure at an interval no less frequent than that
+required for PRDs on the same system.
+4.10.2.1.4 The accuracy across the system design pressure range for each safety-related
+pressure indicator shall be in accordance with ASME B40.100 and the design specification.
+4.10.2.1.5 If a catastrophic failure of a gauge can cause personnel injury, the pressure
+gauge shall be equipped with a relief case.
+4.10.3 Pressure Regulators.
+4.10.3.1 Pressure regulators used to control pressure of gases supplied from compressed
+gas cylinders or portable tanks shall comply with OSHA regulations in 29 CFR pt. 1910,
+particularly section 101, and by citation, CGA P-1.
+NASA-STD-8719.17D – 2023-04-26
+47
+4.10.3.2 PVS downstream of pressure regulators shall either be certified for the MAWP of
+the pressure source, or have an appropriate PRDs installed to accommodate a full open
+regulator failure to preclude the possibility of the downstream pressure exceeding the MAWP
+or placard rating of the lowest rated component, except as provided in 4.10.3.3 of this standard.
+4.10.3.3 When the PSM concurs that the use of PRDs is not feasible downstream of a
+regulator (such as due to venting or purity constraints), and if there are no pressure vessels
+downstream of the regulator, a pressure regulator certified in accordance with CGA Standard
+E-4 may be used in lieu of a certified PRD (since it precludes the possibility of downstream
+pressurization to a demonstrated high degree of reliability), provided its full-open discharge
+pressure does not exceed the placard rating of the lowest rated downstream element or
+component, and provided the regulator has been inspected and maintained in accordance with
+CGA E-4 and pressure tested within the past five years.
+4.10.4 Flexible Hoses.
+4.10.4.1 Flexible hoses that may subject personnel to a whipping hazard in the event of
+end connection failure shall have their ends restrained.
+4.10.4.2 Flexible hoses whose rupture would cause unacceptable hazard to personnel shall
+have sufficient intermediate restraint at appropriate intervals along their lengths to mitigate the
+hazard.
+4.10.4.3 Flexible hoses shall be assembled as directed by the manufacturer’s requirements
+and tested in accordance with the applicable VCS.
+4.10.4.4 Flexible hoses whose rupture would cause unacceptable hazard to personnel or
+risk to mission shall be retested at the flexible hose MAWP no less frequently than every 5
+years.
+4.10.4.5 Flexible hoses shall not be used in PVS in lieu of rigid piping or tubing unless the
+use of rigid piping or tubing has been determined to be impractical (such as where vibration
+isolation, motion allowance, or component flexibility requires their use).
+4.10.4.6 A permanently installed flexible hose shall be included as part of the PVS
+inspection and testing requirements, and the retest requirement of 4.10.4.4 of this standard does
+not apply.
+4.10.4.7 A flexible hose exhibiting major defects as classified in SAE ARP 1658B, shall
+be removed from service.
+4.10.5 View Ports in PVS (including sight glasses and liquid level indicators).
+4.10.5.1 View ports are hazardous. Hazard mitigation steps shall be employed to ensure
+the safety of personnel from view port brittle failures.
+NASA-STD-8719.17D – 2023-04-26
+48
+4.10.5.2 For materials in the brittle range, the Code-equivalent FS on breaking strength for
+view ports shall be 10, or as recommended by the manufacturer subject to approval by the
+PSM.
+4.10.5.3 A view port shall be initially pressure tested in accordance with the applicable
+VCS for the PVS in which it is installed.
+4.10.5.4 Fluid compatibility shall be considered during view port testing.
+4.10.5.5 The initial pressure test may be performed with the view port installed in the PVS
+or in a fixture duplicating the installed loads.
+4.10.5.6 View ports shall have an engineering assessment performed (including view port
+cycle life and ambient noise effects) to determine the appropriate inspection period.
+4.10.5.7 Retesting shall be performed if required by the engineering assessment in 4.10.5.6
+of this standard.
+4.10.5.8 View ports or windows on PVS shall be inspected visually annually for cracks,
+scratches, or other imperfections.
+4.10.5.9 An engineering assessment shall be performed on the imperfections to disposition
+the findings.
+4.10.6 DOT Containers.
+4.10.6.1 General.
+4.10.6.1.1 DOT containers used as stationary equipment shall be certified either as
+DOT cylinders or as non-Code vessels.
+Note: This standard does not address the road worthiness of the trailer.
+4.10.6.1.2 DOT specification cylinders that are used in non-DOT service, such as in
+refillable fixed installations, shall be certified as non-Code vessels with risk assessment,
+acceptance, and approval via the waiver process.
+4.10.6.1.3 The DOT containers used in non-DOT service shall be certified based on the
+original DOT requalification intervals for the specific cylinder specification (reference Table
+1 in 49 CFR pt. 180.209(a) and 49 CFR pt. 180.405).
+Note: An uncertainty for consideration during certification is that not all DOT
+specifications are based upon ASME, ASTM, or other standard material
+specifications. Because of this, minimum assured material strength, toughness,
+and fracture properties are usually not known, although individual cylinder
+tensile strength can sometimes be inferred if the original DOT design thickness
+is known. Thus, for any grouping of cylinders, there is generally no assurance of
+commonality in material properties from one cylinder to the next. It is therefore
+NASA-STD-8719.17D – 2023-04-26
+49
+difficult to perform conservative fatigue and fracture analysis for remaining life
+calculations. For these reasons, and because they have lower material strength
+FS (see 4.10.6.2 below), DOT cylinders cannot generally be considered ASME
+equivalent.
+4.10.6.2 If a DOT container is used as stationary equipment, and the owner has elected to
+certify the DOT container as non-Code PVS, the requirements below apply:
+4.10.6.2.1 ASME Equivalent Derating – The original cylinder working pressure shall
+be de-rated for NASA use, based on equivalent stress ratio between DOT and ASME, to
+increase the material FS to be FS =4 (or other appropriate FS applicable to the time and
+material of construction).
+Note: For 3AA containers, the MAWP is 62% of the service rating stamped on a
+cylinder, calculated as follows. The test pressure maximum hoop stress is 67%
+of ultimate for 3AA cylinders (reference 49 CFR pt. 178.37(f)(2)). The test
+pressure is also 5/3 the service rating (reference 49 CFR pt. 178.37(i)(4)),
+which means that the stamped service pressure results in hoop stress of
+(3/5)(.67) = 0.4 times the ultimate stress (i.e., 2.5 normal safety factor on
+ultimate strength). In order for the hoop stress not to exceed 0.25 times the
+ultimate stress (FS = 4), the service pressure must not exceed 62% of the rated
+new service pressure (MAWP) [(0.62)(0.4)=0.25]. Deratings for other
+containers are determined by applying similar data from 49 CFR pt. 178.
+4.10.6.2.2 Consideration shall be given to the service temperature and the potential
+change in material properties.
+Note: Special Consideration is required for off-ambient temperature use of
+compressed gas cylinders because their ratings are only at ambient and
+material properties are typically not available.
+4.10.7 Vessels Originally Not Designed for, but being used for Mobile Applications.
+4.10.7.1 This section applies to PVS that were not originally designed to meet DOT
+requirements and are used to transport material under pressure.
+4.10.7.2 This type of PVS is prohibited by DOT regulations from use in transporting
+material on public thoroughfares or water ways unless a Special Permit is approved by the U.S.
+Department of Transportation Pipeline and Hazardous Materials Safety Administration
+(PHMSA).
+4.10.7.3 An engineering evaluation shall be performed to document that the fixed vessel
+design meets the static and dynamic load requirements associated with transport and use as a
+mobile vessel.
+4.10.7.4 This type of PVS shall be evaluated as “non-Code PVS” per 4.7 of this standard
+unless a Special Permit is approved by the U.S. Department of Transportation PHMSA.
