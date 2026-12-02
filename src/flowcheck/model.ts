@@ -896,6 +896,83 @@ export const EMPTY_GRAPH: FluidGraph = {
 
 export const FIXTURES = [nitrousRun, ethanolFeed, gn2Reg];
 
+function sheetCoord(value: unknown) {
+  const number = typeof value === "number" ? value : typeof value === "string" ? Number(value) : Number.NaN;
+  if (!Number.isFinite(number)) return 0;
+  return Math.min(100, Math.max(0, number)) * 10;
+}
+
+export type PlacedLabel = {
+  id: string;
+  label: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+};
+
+/** Keep sheet order, but give every label its own box so none are stacked or clipped. */
+export function placeLabels(
+  nodes: { id: string; tag: string | null; x: number; y: number }[],
+  budget = 720,
+): PlacedLabel[] {
+  const height = 36;
+  const gap = 14;
+  const items = nodes.map((node) => {
+    const label = node.tag?.trim() || node.id;
+    return {
+      id: node.id,
+      label,
+      width: Math.max(76, Math.ceil(label.length * 8.4 + 22)),
+      height,
+      x: node.x,
+      y: node.y,
+    };
+  });
+  if (items.length === 0) return [];
+  const sorted = [...items].sort((a, b) => a.y - b.y || a.x - b.x || a.id.localeCompare(b.id));
+  const low = Math.min(...items.map((item) => item.y));
+  const high = Math.max(...items.map((item) => item.y));
+  const rowGap = Math.max(48, (high - low) * 0.06);
+  const rows: PlacedLabel[][] = [];
+  for (const item of sorted) {
+    const row = rows[rows.length - 1];
+    const head = row?.[0];
+    if (!row || !head || item.y - head.y > rowGap) rows.push([item]);
+    else row.push(item);
+  }
+  let top = 0;
+  for (const row of rows) {
+    row.sort((a, b) => a.x - b.x || a.id.localeCompare(b.id));
+    let left = 0;
+    let band = top;
+    for (const item of row) {
+      if (left > 0 && left + item.width > budget) {
+        band += height + gap;
+        left = 0;
+      }
+      item.x = left + item.width / 2;
+      item.y = band + height / 2;
+      left += item.width + gap;
+    }
+    top = band + height + gap * 2;
+  }
+  return items;
+}
+
+export function explainGeminiError(raw: string) {
+  const text = raw.replace(/\s+/g, " ").trim();
+  if (/API_KEY_INVALID|API key not valid|invalid api key|permission denied/i.test(text)) {
+    return "Gemini rejected the API key. Check it and try again.";
+  }
+  if (/quota|RESOURCE_EXHAUSTED|rate.?limit|429|exceeded your|billing|too many requests/i.test(text)) {
+    return "The Gemini key is rate limited or out of quota. This step stopped. Wait, or use another key.";
+  }
+  if (/503|UNAVAILABLE/i.test(text)) return "Gemini is unavailable right now. This step stopped. Try again in a moment.";
+  if (!text) return "Gemini did not answer. This step stopped.";
+  return text.length > 240 ? `${text.slice(0, 240).trim()}…` : text;
+}
+
 function kindFor(type: NodeType): NodeKind {
   if (type === "tank" || type === "injector" || type === "header" || type === "vent") return "boundary";
   if (type === "tee" || type === "cross") return "junction";
@@ -929,8 +1006,8 @@ export function acceptExtract(input: unknown): { ok: true; graph: FluidGraph } |
       inLine: false,
       synthetic: !tag && (kind === "process" || kind === "junction"),
       fluid: typeof node.fluid === "string" && node.fluid.trim() ? node.fluid.trim() : null,
-      x: typeof node.x === "number" ? Math.min(100, Math.max(0, node.x)) * 10 : 0,
-      y: typeof node.y === "number" ? Math.min(100, Math.max(0, node.y)) * 10 : 0,
+      x: sheetCoord(node.x),
+      y: sheetCoord(node.y),
     });
   }
   if (nodes.length === 0) return { ok: false, error: "The sheet read had no components." };

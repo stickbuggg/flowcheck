@@ -7,6 +7,7 @@ import {
   findingsFor,
   issuesFor,
   nodeById,
+  placeLabels,
   shutdownAction,
   spliceInline,
   withEdgeFlow,
@@ -39,6 +40,7 @@ export function FlowCheck({ config }: { config: { model: string; hasKey: boolean
   const [sheetImage, setSheetImage] = useState<Picture | null>(null);
   const [legendImage, setLegendImage] = useState<Picture | null>(null);
   const [placing, setPlacing] = useState(false);
+  const [trace, setTrace] = useState<string[]>([]);
   const [dragging, setDragging] = useState(false);
   const imageRef = useRef<HTMLInputElement>(null);
   const legendRef = useRef<HTMLInputElement>(null);
@@ -101,6 +103,7 @@ export function FlowCheck({ config }: { config: { model: string; hasKey: boolean
     setPlacing(true);
     setNotice(null);
     setReasoning(null);
+    setTrace(["Reading the P&ID and the legend.", "Asking Gemini for every component, fitting, and line."]);
     try {
       const [sheet, legend] = await Promise.all([readImage(sheetImage.file), readImage(legendImage.file)]);
       const result = await extract({
@@ -114,8 +117,17 @@ export function FlowCheck({ config }: { config: { model: string; hasKey: boolean
         setGraph(result.graph);
         setSelected(null);
         setLocked(false);
-      } else setNotice(result.error);
+        setTrace([
+          "Reading the P&ID and the legend.",
+          "Asking Gemini for every component, fitting, and line.",
+          `Placed ${result.graph.nodes.length} labels.`,
+        ]);
+      } else {
+        setTrace([]);
+        setNotice(result.error);
+      }
     } catch (error) {
+      setTrace([]);
       setNotice(error instanceof Error ? error.message : "Could not read the drawings.");
     } finally {
       setPlacing(false);
@@ -137,9 +149,18 @@ export function FlowCheck({ config }: { config: { model: string; hasKey: boolean
   async function onReason() {
     setPending(true);
     setNotice(null);
+    setTrace(["Searching the standards for every component on the line."]);
     try {
-      setReasoning(await run({ data: { graph, apiKey } }));
+      const result = await run({ data: { graph, apiKey } });
+      setReasoning(result);
+      if (result.ok) {
+        setTrace([
+          "Searching the standards for every component on the line.",
+          "Checked the returned notes against the graph.",
+        ]);
+      } else setTrace([]);
     } catch (error) {
+      setTrace([]);
       setReasoning({
         ok: false,
         model: config.model,
@@ -321,13 +342,16 @@ export function FlowCheck({ config }: { config: { model: string; hasKey: boolean
               ) : null}
             </div>
             {placing ? (
-              <p className="px-4 py-16 text-sm text-muted">Reading the drawings.</p>
+              <Trace lines={trace} />
             ) : (
-              <LabelTree
+              <>
+                {trace.length > 0 ? <Trace lines={trace} /> : null}
+                <LabelTree
                 graph={graph}
                 selectedId={selected?.kind === "node" ? selected.id : null}
                 onSelect={(id) => setSelected({ kind: "node", id })}
-              />
+                />
+              </>
             )}
           </div>
           ) : null}
@@ -485,6 +509,7 @@ export function FlowCheck({ config }: { config: { model: string; hasKey: boolean
             >
               {pending ? "Searching standards" : "Check standards"}
             </button>
+            {pending || trace.some((line) => line.startsWith("Searching")) ? <Trace lines={trace} /> : null}
             {reasoning && !reasoning.ok ? <p className="mt-3 text-sm text-pretty text-abort">{reasoning.error}</p> : null}
             {reasoning && reasoning.ok ? (
               <div className="mt-3 border-t border-line">
@@ -530,9 +555,17 @@ function excerpt(text: string) {
   return `${clean.slice(0, 420).trim()}…`;
 }
 
-function labelOf(tag: string | null, id: string) {
-  const text = tag?.trim();
-  return text || id;
+function Trace({ lines }: { lines: string[] }) {
+  if (lines.length === 0) return null;
+  return (
+    <ul className="px-4 py-3">
+      {lines.map((line) => (
+        <li key={line} className="text-xs leading-5 text-muted">
+          {line}
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 function elbow(ax: number, ay: number, bx: number, by: number) {
@@ -549,20 +582,16 @@ export function LabelTree({
   selectedId: string | null;
   onSelect: (id: string) => void;
 }) {
-  const placed = graph.nodes.map((node) => {
-    const label = labelOf(node.tag, node.id);
-    const width = Math.max(56, label.length * 8.4 + 16);
-    return { node, label, width };
-  });
+  const placed = placeLabels(graph.nodes);
   let minX = Infinity;
   let minY = Infinity;
   let maxX = -Infinity;
   let maxY = -Infinity;
   for (const item of placed) {
-    minX = Math.min(minX, item.node.x - item.width / 2);
-    maxX = Math.max(maxX, item.node.x + item.width / 2);
-    minY = Math.min(minY, item.node.y - 18);
-    maxY = Math.max(maxY, item.node.y + 18);
+    minX = Math.min(minX, item.x - item.width / 2);
+    maxX = Math.max(maxX, item.x + item.width / 2);
+    minY = Math.min(minY, item.y - item.height / 2);
+    maxY = Math.max(maxY, item.y + item.height / 2);
   }
   if (!Number.isFinite(minX)) {
     minX = 0;
@@ -570,13 +599,19 @@ export function LabelTree({
     maxX = 100;
     maxY = 100;
   }
-  const pad = 28;
-  const viewBox = `${minX - pad} ${minY - pad} ${maxX - minX + pad * 2} ${maxY - minY + pad * 2}`;
-  const byId = new Map(placed.map((item) => [item.node.id, item]));
+  const pad = 24;
+  const viewBox = `${minX - pad} ${minY - pad} ${Math.max(1, maxX - minX + pad * 2)} ${Math.max(1, maxY - minY + pad * 2)}`;
+  const byId = new Map(placed.map((item) => [item.id, item]));
 
   return (
-    <div className="tree-block overflow-auto">
-      <svg viewBox={viewBox} className="h-auto w-full text-ink" role="img" aria-label={`${graph.title} labels`}>
+    <div className="tree-block overflow-hidden">
+      <svg
+        viewBox={viewBox}
+        preserveAspectRatio="xMidYMid meet"
+        className="h-full w-full text-ink"
+        role="img"
+        aria-label={`${graph.title || "Sheet"} labels`}
+      >
         {graph.edges.map((edge) => {
           const a = byId.get(edge.a);
           const b = byId.get(edge.b);
@@ -584,46 +619,48 @@ export function LabelTree({
           return (
             <path
               key={edge.id}
-              d={elbow(a.node.x, a.node.y, b.node.x, b.node.y)}
+              d={elbow(a.x, a.y, b.x, b.y)}
               className="fill-none stroke-ink"
-              strokeWidth={1.25}
+              strokeWidth={1.5}
               strokeDasharray={edge.relation === "instrument_tap" ? "5 4" : undefined}
             />
           );
         })}
         {placed.map((item) => {
-          const selected = item.node.id === selectedId;
-          const x = item.node.x - item.width / 2;
+          const selected = item.id === selectedId;
+          const x = item.x - item.width / 2;
+          const y = item.y - item.height / 2;
           return (
             <g
-              key={item.node.id}
+              key={item.id}
               role="button"
               tabIndex={0}
               aria-label={item.label}
-              onClick={() => onSelect(item.node.id)}
+              onClick={() => onSelect(item.id)}
               onKeyDown={(event) => {
                 if (event.key === "Enter" || event.key === " ") {
                   event.preventDefault();
-                  onSelect(item.node.id);
+                  onSelect(item.id);
                 }
               }}
             >
               <rect
                 x={x}
-                y={item.node.y - 16}
+                y={y}
                 width={item.width}
-                height={32}
-                className={selected ? "fill-paper stroke-ink" : "fill-sheet"}
-                strokeWidth={selected ? 1.25 : 0}
+                height={item.height}
+                rx={2}
+                className={selected ? "fill-paper stroke-ink" : "fill-sheet stroke-line"}
+                strokeWidth={1}
               />
               <text
-                x={item.node.x}
-                y={item.node.y + 1}
+                x={item.x}
+                y={item.y + 1}
                 textAnchor="middle"
                 dominantBaseline="middle"
                 fontFamily="IBM Plex Mono"
-                fontSize={14}
-                className={item.node.tag?.trim() ? "fill-ink" : "fill-muted"}
+                fontSize={15}
+                className="fill-ink"
               >
                 {item.label}
               </text>

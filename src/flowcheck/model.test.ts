@@ -4,11 +4,13 @@ import { describe, it } from "node:test";
 import {
   acceptExtract,
   ethanolFeed,
+  explainGeminiError,
   findingsFor,
   gn2Reg,
   issuesFor,
   keepComparisons,
   nitrousRun,
+  placeLabels,
   spliceInline,
   withEdgeFlow,
   withLimit,
@@ -222,6 +224,32 @@ describe("standards retrieval", () => {
 
   it("scores identical embeddings above orthogonal ones", () => {
     assert.ok(cosine([1, 0], [1, 0]) > cosine([1, 0], [0, 1]));
+  });
+
+  it("places every label without stacking them", () => {
+    const placed = placeLabels([
+      { id: "a", tag: "NPT-1301", x: 0, y: 0 },
+      { id: "b", tag: "PV-1301", x: 0, y: 0 },
+      { id: "c", tag: "CV-1301", x: 0, y: 0 },
+      { id: "d", tag: "TK-1301", x: 400, y: 200 },
+    ]);
+    assert.equal(placed.length, 4);
+    for (let i = 0; i < placed.length; i += 1) {
+      for (let j = i + 1; j < placed.length; j += 1) {
+        const a = placed[i];
+        const b = placed[j];
+        if (!a || !b) continue;
+        const clear =
+          Math.abs(a.x - b.x) >= (a.width + b.width) / 2 || Math.abs(a.y - b.y) >= (a.height + b.height) / 2;
+        assert.equal(clear, true);
+      }
+    }
+  });
+
+  it("stops on a quota error with a readable message", () => {
+    const message = explainGeminiError('429 RESOURCE_EXHAUSTED: Quota exceeded for quota metric');
+    assert.match(message, /rate limited or out of quota/);
+    assert.doesNotMatch(message, /RESOURCE_EXHAUSTED/);
   });
 });
 

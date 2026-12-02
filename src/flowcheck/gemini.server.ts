@@ -3,7 +3,7 @@ import type { GenerateContentResponse } from "@google/genai";
 import promptFile from "../../prompts/flowcheck.md?raw";
 import modelFile from "../../config/gemini-model.txt?raw";
 import { env } from "@/lib/env.server";
-import { acceptExtract, displayTag, graphForPrompt, sensorLines } from "./model.ts";
+import { acceptExtract, displayTag, explainGeminiError, graphForPrompt, sensorLines } from "./model.ts";
 import type { FluidGraph, RequirementSearch } from "./model.ts";
 import { componentsForSearch, keepCited, linesOn } from "./rag.ts";
 import { searchChunks } from "./embed.server.ts";
@@ -62,8 +62,8 @@ async function callModel(apiKey: string, contents: unknown, config: Record<strin
   const key = apiKey.trim() || env("GEMINI_API_KEY");
   if (!key) return { ok: false as const, error: "Enter a Gemini API key." };
   const ai = new GoogleGenAI({ apiKey: key });
-  let last = "Gemini did not return";
-  for (let attempt = 0; attempt < 3; attempt += 1) {
+  let last = "Gemini did not answer. This step stopped.";
+  for (let attempt = 0; attempt < 2; attempt += 1) {
     try {
       const response = await ai.models.generateContent({
         model: GEMINI_MODEL,
@@ -72,9 +72,11 @@ async function callModel(apiKey: string, contents: unknown, config: Record<strin
       });
       return { ok: true as const, response };
     } catch (error) {
-      last = error instanceof Error ? error.message : String(error);
-      if (attempt < 2 && /429|503|RESOURCE_EXHAUSTED|UNAVAILABLE/.test(last)) {
-        await new Promise((resolve) => setTimeout(resolve, 1500 * (attempt + 1)));
+      const raw = error instanceof Error ? error.message : String(error);
+      last = explainGeminiError(raw);
+      const transient = /503|UNAVAILABLE/i.test(raw) && !/quota|RESOURCE_EXHAUSTED|429/i.test(raw);
+      if (attempt === 0 && transient) {
+        await new Promise((resolve) => setTimeout(resolve, 1200));
         continue;
       }
       return { ok: false as const, error: last };
@@ -295,10 +297,19 @@ export async function reasonGraph(graph: FluidGraph, apiKey: string) {
 
   for (const line of lines) {
     if (covered.has(line.id) || searches.length >= 3) continue;
-    const hits = await searchChunks(key, {
-      components: line.components,
-      fluids: line.fluids,
-    });
+    let hits: Awaited<ReturnType<typeof searchChunks>>;
+    try {
+      hits = await searchChunks(key, {
+        components: line.components,
+        fluids: line.fluids,
+      });
+    } catch (error) {
+      return {
+        ok: false as const,
+        model: GEMINI_MODEL,
+        error: error instanceof Error ? error.message : "Could not search the standards.",
+      };
+    }
     for (const hit of hits) retrieved.set(hit.id, hit);
     covered.add(line.id);
     searches.push({

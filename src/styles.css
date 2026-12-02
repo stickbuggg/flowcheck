@@ -33,9 +33,9 @@
   }
 }
 
-.sheet-photo,
 .tree-block {
-  max-height: 70vh;
+  height: min(70vh, 720px);
+  min-height: 320px;
 }
 
 @media (min-width: 64rem) {
@@ -55,9 +55,12 @@
     gap: 0.75rem;
     align-items: start;
   }
-  .sheet-photo,
-  .tree-block {
+  .sheet-photo {
     max-height: calc(100dvh - 11rem);
+  }
+  .tree-block {
+    height: calc(100dvh - 11rem);
+    min-height: 320px;
   }
 }
 
